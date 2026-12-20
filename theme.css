@@ -485,6 +485,37 @@ body .button-submit {
   font-weight: 600;
 }
 
+/* Jellyfin fills a focused button, and colours hovered tabs, with the
+   secondary colour (Sylk blue), so a clicked Save button stayed blue.
+   Buttons keep their own fill on focus (hover after focus, so it still
+   wins); keyboard focus is the blue :focus-visible ring further down. */
+/* listed separately: :is() would take a[data-role]'s weight and beat
+   .button-submit, which Save buttons carry next to .raised */
+body .raised:focus,
+body .fab:focus,
+body a[data-role="button"]:focus {
+  background: var(--jf-palette-Button-inheritContainedBg);
+}
+
+body .raised:hover,
+body .fab:hover,
+body a[data-role="button"]:hover {
+  background: var(--jf-palette-Button-inheritContainedHoverBg);
+}
+
+body .button-submit:focus {
+  background: var(--jf-palette-primary-main);
+  color: var(--jf-palette-primary-contrastText);
+}
+
+body .button-submit:hover {
+  background: var(--jf-palette-primary-dark);
+}
+
+body .emby-tab-button:hover {
+  color: var(--jf-palette-text-primary);
+}
+
 /* Inputs */
 body .emby-input,
 body .emby-textarea,
@@ -509,6 +540,60 @@ body .checkboxOutline {
 
 body .emby-checkbox:checked + span + .checkboxOutline .checkboxIcon {
   color: var(--jf-palette-primary-contrastText);
+}
+
+/* A clicked (focused) unchecked box turned its border blue; keyboard
+   focus gets the ring instead (the real input is a hidden 1px box) */
+body .emby-checkbox:focus:not(:checked) + span + .checkboxOutline {
+  border-color: currentcolor;
+}
+
+body .emby-checkbox:focus-visible + span + .checkboxOutline {
+  outline: 2px solid var(--sylk-blue);
+  outline-offset: 2px;
+}
+
+/* MUI checkboxes (React pages and dialogs) draw a square SVG; hide it and
+   draw the same rounded box and tick as the legacy checkbox above */
+body .MuiCheckbox-root svg {
+  visibility: hidden;
+}
+
+body .MuiCheckbox-root::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.25rem;
+  height: 1.25rem;
+  box-sizing: border-box;
+  border: 2px solid currentcolor;
+  border-radius: 6px;
+  transform: translate(-50%, -50%);
+  transition:
+    background-color 0.15s var(--sylk-ease),
+    border-color 0.15s var(--sylk-ease);
+}
+
+body .MuiCheckbox-root.Mui-checked::before {
+  border-color: var(--jf-palette-primary-main);
+  background-color: var(--jf-palette-primary-main);
+}
+
+body .MuiCheckbox-root.Mui-checked::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.3rem;
+  height: 0.6rem;
+  border: solid var(--jf-palette-primary-contrastText);
+  border-width: 0 2px 2px 0;
+  transform: translate(-50%, -60%) rotate(45deg);
+}
+
+body .MuiCheckbox-root.Mui-disabled::before {
+  opacity: 0.4;
 }
 
 /* Native popups: rows take the popup's own colour, so frame and rows match */
