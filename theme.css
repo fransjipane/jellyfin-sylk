@@ -1817,7 +1817,7 @@ body :is(:is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listIte
   border-radius: var(--sylk-radius-s);
 }
 
-body :is(:is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listItem-largeImage)), .nowPlayingPlaylist) > .listItem, .vertical-list > .MuiBox-root > .listItem) .listItemBodyText:not(.secondary) {
+body :is(:is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listItem-largeImage)), .nowPlayingPlaylist) > .listItem, .vertical-list > .MuiBox-root > .listItem) .listItemBody > .listItemBodyText:first-child {
   color: var(--jf-palette-text-primary);
 }
 
