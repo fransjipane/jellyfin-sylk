@@ -1453,6 +1453,42 @@ body .lyricsLine.futureLyric {
   }
 }
 
+/* Play queue page: cover and title read like the detail page; the list
+   below shares the track list card (section 7) */
+body .nowPlayingPage .remoteControlContent {
+  padding-top: 1.5rem;
+}
+
+body .nowPlayingPageImage {
+  border-radius: var(--sylk-radius-m);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.7);
+}
+
+body .nowPlayingSongName {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--jf-palette-text-primary);
+}
+
+body .nowPlayingAlbum,
+body .nowPlayingArtist {
+  color: var(--jf-palette-text-secondary);
+}
+
+body .nowPlayingPage :is(.positionTime, .runtime) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The filled-circle play/pause icon turns pearl, like the Play pill */
+body .nowPlayingPage .btnPlayPause {
+  color: var(--sylk-pearl);
+}
+
+body .nowPlayingPage .paper-icon-button-light {
+  border-radius: 99px;
+}
+
 /* ------------------------------------------------------------------ */
 /* 7. Cards                                                            */
 /* ------------------------------------------------------------------ */
@@ -1684,6 +1720,71 @@ body .itemDetailPage .listItem-largeImage .listItemButton:has(.playstatebutton-i
   color: #111113;
 }
 
+/* ------------------------------------------------------------------ */
+/* Track lists (album, playlist, play queue): one glass card like the  */
+/* details card, rows with inset hairlines that give way to a rounded  */
+/* hover tint. Episode lists (large images) are the grid above.        */
+/* ------------------------------------------------------------------ */
+
+body :is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listItem-largeImage)), .nowPlayingPlaylist) {
+  padding: 0.375rem; /* also drops .padded-right, so it lines up with the card above */
+  border: 1px solid var(--sylk-glass-border);
+  border-radius: var(--sylk-radius-m);
+  background-color: rgba(30, 30, 34, 0.45);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+}
+
+body :is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listItem-largeImage)), .nowPlayingPlaylist) > .listItem {
+  padding: 0.15em 0.25em 0.15em 0.5em;
+  border: 0;
+  border-radius: var(--sylk-radius-s);
+  transition: background-color 0.2s var(--sylk-ease);
+}
+
+body :is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listItem-largeImage)), .nowPlayingPlaylist) > .listItem + .listItem {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Play queue: the current track (Jellyfin swaps its cover for an
+   equaliser icon) gets a steady tint */
+body :is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listItem-largeImage)), .nowPlayingPlaylist) > .listItem:has(.playlistIndexIndicatorImage) {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body :is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listItem-largeImage)), .nowPlayingPlaylist) > .listItem:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+  }
+}
+
+body :is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listItem-largeImage)), .nowPlayingPlaylist) > .listItem:is(:hover, :has(.playlistIndexIndicatorImage)),
+body :is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listItem-largeImage)), .nowPlayingPlaylist) > .listItem:is(:hover, :has(.playlistIndexIndicatorImage)) + .listItem {
+  box-shadow: none;
+}
+
+body :is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listItem-largeImage)), .nowPlayingPlaylist) .listItem-indexnumberleft {
+  min-width: 1.75em;
+  font-variant-numeric: tabular-nums;
+  color: var(--jf-palette-text-secondary);
+}
+
+body :is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listItem-largeImage)), .nowPlayingPlaylist) .listItemImage {
+  border-radius: var(--sylk-radius-s);
+}
+
+body :is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listItem-largeImage)), .nowPlayingPlaylist) .listItemBodyText:not(.secondary) {
+  color: var(--jf-palette-text-primary);
+}
+
+body :is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listItem-largeImage)), .nowPlayingPlaylist) .listItemMediaInfo {
+  font-variant-numeric: tabular-nums;
+}
+
+body :is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listItem-largeImage)), .nowPlayingPlaylist) .listItemButton {
+  border-radius: 99px;
+}
+
 /* Jellyfin shows the overlay on :focus-within too, so it stays up after
    clicking one of its buttons; hide it again unless hovered or keyboard-focused */
 body .card-hoverable:focus-within:not(:hover):not(:has(:focus-visible)) .cardOverlayContainer,
@@ -1849,7 +1950,8 @@ body .playedIndicator {
   }
 
   body .itemDetailPage .detailSection > .itemDetailsGroup,
-  body .itemDetailPage .detailSection > .trackSelections {
+  body .itemDetailPage .detailSection > .trackSelections,
+  body :is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listItem-largeImage)), .nowPlayingPlaylist) {
     background-color: var(--sylk-glass-solid);
   }
 }
@@ -1863,7 +1965,8 @@ body .playedIndicator {
   }
 
   body .itemDetailPage .detailSection > .itemDetailsGroup,
-  body .itemDetailPage .detailSection > .trackSelections {
+  body .itemDetailPage .detailSection > .trackSelections,
+  body :is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listItem-largeImage)), .nowPlayingPlaylist) {
     background-color: var(--sylk-glass-solid);
   }
 }
