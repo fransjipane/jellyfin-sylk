@@ -239,10 +239,6 @@ body .MuiDrawer-paper {
   border-width: 0 1px 0 0;
 }
 
-body .nowPlayingBar {
-  border-width: 1px 0 0;
-}
-
 body .toast {
   border-radius: 99px;
 }
@@ -1353,6 +1349,108 @@ body .bookOsdRow {
 
 body .bookOsdRow .paper-icon-button-light {
   border-radius: 99px;
+}
+
+/* ------------------------------------------------------------------ */
+/* 6c. Music: now playing bar and lyrics                               */
+/* ------------------------------------------------------------------ */
+
+/* The footer becomes a transparent dock (its solid paper background
+   left the bar's glass nothing to blur); the bar floats inside it.
+   The 5em bottom padding Jellyfin gives pages still clears it. */
+body .appfooter {
+  padding: 0 calc(0.75rem + env(safe-area-inset-right))
+    calc(0.75rem + env(safe-area-inset-bottom))
+    calc(0.75rem + env(safe-area-inset-left));
+  background: none;
+  pointer-events: none;
+}
+
+body .appfooter > * {
+  pointer-events: auto;
+}
+
+body .nowPlayingBar {
+  border-radius: var(--sylk-radius-l);
+}
+
+/* Cover: a rounded square instead of a contained image in a wide box */
+body .nowPlayingBar .nowPlayingImage {
+  width: 2.75em;
+  height: 2.75em;
+  margin-inline-start: 0.6em;
+  border-radius: var(--sylk-radius-s);
+  background-size: cover;
+}
+
+/* Seek bar runs along the top edge, inside the rounded corners */
+body .nowPlayingBarPositionContainer {
+  left: var(--sylk-radius-l);
+  right: var(--sylk-radius-l);
+}
+
+/* Thumb only appears while pointing at the bar (touch keeps it) */
+@media (hover: hover) and (pointer: fine) {
+  body .nowPlayingBarPositionSlider::-webkit-slider-thumb {
+    transform: scale(0);
+  }
+
+  body .nowPlayingBarPositionSlider::-moz-range-thumb {
+    transform: scale(0);
+  }
+
+  body .nowPlayingBar:hover .nowPlayingBarPositionSlider::-webkit-slider-thumb {
+    transform: scale(1);
+  }
+
+  body .nowPlayingBar:hover .nowPlayingBarPositionSlider::-moz-range-thumb {
+    transform: scale(1);
+  }
+}
+
+body .nowPlayingBar .mediaButton {
+  border-radius: 99px;
+}
+
+body .nowPlayingBarCurrentTime {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Lyrics: the current line in pearl, everything else dimmed. Synced
+   lines are buttons, which don't inherit the page font by default.
+   Even gaps between lines, wrapped or not; an empty line (instrumental
+   break) still keeps one line of height. */
+body .lyricsContainer {
+  padding-inline: 0.75rem;
+}
+
+body .lyricsLine {
+  min-height: 1.25em;
+  margin: 0.4em 0;
+  font: 700 clamp(1.5rem, 2.4vw, 2.25rem) / 1.25 var(--sylk-font);
+  letter-spacing: -0.015em;
+  color: var(--sylk-pearl);
+  text-align: start;
+  transform-origin: left center;
+  transition:
+    opacity 0.35s var(--sylk-ease),
+    transform 0.35s var(--sylk-ease);
+}
+
+body .lyricsLine.dynamicLyric:not(.pastLyric, .futureLyric) {
+  transform: scale(1.04);
+}
+
+body .lyricsLine.pastLyric,
+body .lyricsLine.futureLyric {
+  opacity: 0.28;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body .lyricsLine.pastLyric:hover,
+  body .lyricsLine.futureLyric:hover {
+    opacity: 0.6;
+  }
 }
 
 /* ------------------------------------------------------------------ */
