@@ -1527,6 +1527,23 @@ body .nowPlayingPage .paper-icon-button-light {
   border-radius: 99px;
 }
 
+/* Mobile layout: the list is an absolute overlay over the cover; keep it
+   off the screen edges (left/right do nothing on the static desktop list;
+   one class more than Jellyfin's .layout-mobile .playlistSection .playlist) */
+body .playlistSection .playlist.nowPlayingPlaylist {
+  left: 0.75rem;
+  right: 0.75rem;
+}
+
+/* Mobile layout's fixed button row under the list becomes glass. Tied
+   to .layout-mobile because that is where Jellyfin makes it a fixed bar */
+.layout-mobile body .playlistSectionButton {
+  border-top: 1px solid var(--sylk-glass-border);
+  background-color: var(--sylk-glass-strong);
+  -webkit-backdrop-filter: var(--sylk-blur);
+  backdrop-filter: var(--sylk-blur);
+}
+
 /* ------------------------------------------------------------------ */
 /* 7. Cards                                                            */
 /* ------------------------------------------------------------------ */
@@ -1799,10 +1816,23 @@ body :is(:is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listIte
   body :is(:is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listItem-largeImage)), .nowPlayingPlaylist) > .listItem, .vertical-list > .MuiBox-root > .listItem):hover {
     background-color: rgba(255, 255, 255, 0.07);
   }
+
+  body :is(:is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listItem-largeImage)), .nowPlayingPlaylist) > .listItem, .vertical-list > .MuiBox-root > .listItem):hover,
+  body :is(:is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listItem-largeImage)), .nowPlayingPlaylist) > .listItem, .vertical-list > .MuiBox-root > .listItem):hover + .listItem {
+    background-image: none;
+  }
 }
 
-body :is(:is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listItem-largeImage)), .nowPlayingPlaylist) > .listItem, .vertical-list > .MuiBox-root > .listItem):is(:hover, :has(.playlistIndexIndicatorImage)),
-body :is(:is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listItem-largeImage)), .nowPlayingPlaylist) > .listItem, .vertical-list > .MuiBox-root > .listItem):is(:hover, :has(.playlistIndexIndicatorImage)) + .listItem {
+/* Touch: Jellyfin's own .listItem:hover tint would stick to the last
+   tapped row */
+@media (hover: none) {
+  body :is(:is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listItem-largeImage)), .nowPlayingPlaylist) > .listItem, .vertical-list > .MuiBox-root > .listItem):hover:not(:has(.playlistIndexIndicatorImage)) {
+    background-color: transparent;
+  }
+}
+
+body :is(:is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listItem-largeImage)), .nowPlayingPlaylist) > .listItem, .vertical-list > .MuiBox-root > .listItem):has(.playlistIndexIndicatorImage),
+body :is(:is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listItem-largeImage)), .nowPlayingPlaylist) > .listItem, .vertical-list > .MuiBox-root > .listItem):has(.playlistIndexIndicatorImage) + .listItem {
   background-image: none;
 }
 
