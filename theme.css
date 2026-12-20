@@ -1332,8 +1332,58 @@ body .skip-button-container button {
 }
 
 /* ------------------------------------------------------------------ */
+/* 6b. Book reader OSD (epub, pdf and comics share BookOsd)            */
+/*     The page itself is an epub.js iframe that custom CSS can't      */
+/*     reach. Reserving space for the bars would show #bookPlayer's    */
+/*     white background in dark mode, so the bars float as glass pills */
+/*     that blur the text beneath them and auto-hide like the video OSD.*/
+/* ------------------------------------------------------------------ */
+
+body .bookOsdRow {
+  margin: 0.6rem;
+  border: 1px solid var(--sylk-glass-border);
+  border-radius: 99px;
+  background-color: var(--sylk-glass-strong);
+  -webkit-backdrop-filter: var(--sylk-blur);
+  backdrop-filter: var(--sylk-blur);
+  /* tighter than --sylk-shadow, which smudges grey on the light page theme */
+  box-shadow: var(--sylk-glass-highlight), 0 4px 16px rgba(0, 0, 0, 0.25);
+  color: var(--jf-palette-text-primary);
+}
+
+body .bookOsdRow .paper-icon-button-light {
+  border-radius: 99px;
+}
+
+/* ------------------------------------------------------------------ */
 /* 7. Cards                                                            */
 /* ------------------------------------------------------------------ */
+
+/* Placeholders (folders, people without a photo): neutral surfaces
+   instead of Jellyfin's five blues (themes/dark/theme.scss) */
+body .defaultCardBackground1 {
+  background-color: #1c1c1f;
+}
+
+body .defaultCardBackground2 {
+  background-color: #242428;
+}
+
+body .defaultCardBackground3 {
+  background-color: #2a2a2e;
+}
+
+body .defaultCardBackground4 {
+  background-color: #202023;
+}
+
+body .defaultCardBackground5 {
+  background-color: #27272b;
+}
+
+body .defaultCardBackground .cardImageIcon {
+  color: rgba(235, 235, 245, 0.3);
+}
 
 body .cardBox:not(.visualCardBox) .cardScalable {
   border-radius: var(--jf-card-borderRadius);
