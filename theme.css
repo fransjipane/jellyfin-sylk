@@ -1136,6 +1136,22 @@ body .button-container .play-button {
   }
 }
 
+/* Phones: the plugin's settings and pause controls sat on the top edge
+   of the glass card; they move up under the header */
+@media (max-width: 600px) {
+  body #slides-container .ss-chrome {
+    top: calc(env(safe-area-inset-top) + 4.25rem);
+  }
+}
+
+/* On narrow portrait screens the plugin keeps the spec line on one row
+   and ellipsises the genres, but the age rating badge got cut and the
+   runtime wrapped instead; everything but the genres keeps its size */
+body #slides-container.layout-marquee .spec-line > :not(.spec-genre) {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 @keyframes sylk-fade-in {
   to {
     opacity: 1;
