@@ -1341,6 +1341,30 @@ body .skip-button-container button {
   }
 }
 
+/* Volume (and brightness) popup: a glass tile with a pearl level bar
+   instead of a black box and Jellyfin blue (iconosd.scss) */
+body .iconOsd {
+  border: 1px solid var(--sylk-glass-border);
+  border-radius: var(--sylk-radius-l);
+  background-color: var(--sylk-glass-strong);
+  -webkit-backdrop-filter: var(--sylk-blur);
+  backdrop-filter: var(--sylk-blur);
+  box-shadow: var(--sylk-glass-highlight), var(--sylk-shadow);
+  color: var(--sylk-pearl);
+}
+
+body .iconOsdProgressOuter {
+  height: 0.3em;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+body .iconOsdProgressInner {
+  border-radius: 99px;
+  background: var(--sylk-pearl);
+}
+
 /* ------------------------------------------------------------------ */
 /* 6b. Book reader OSD (epub, pdf and comics share BookOsd)            */
 /*     The page itself is an epub.js iframe that custom CSS can't      */
