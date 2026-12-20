@@ -1279,6 +1279,103 @@ body .searchResults .card {
 }
 
 /* ------------------------------------------------------------------ */
+/* 5e. Settings pages                                                  */
+/* ------------------------------------------------------------------ */
+
+/* React settings pages (Display) use MUI filled inputs: rounded all
+   round with a hairline and no underline, like the legacy fields */
+body .MuiFilledInput-root {
+  border: 1px solid var(--jf-palette-FilledInput-borderColor);
+  border-radius: var(--sylk-radius-s);
+  transition:
+    border-color 0.2s var(--sylk-ease),
+    box-shadow 0.2s var(--sylk-ease);
+}
+
+body .MuiFilledInput-root::before,
+body .MuiFilledInput-root::after {
+  display: none;
+}
+
+body .MuiFilledInput-root.Mui-focused {
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
+}
+
+/* the underline carried the error state; the hairline takes it over */
+body .MuiFilledInput-root.Mui-error {
+  border-color: var(--jf-palette-error-main);
+}
+
+/* Their section headings are light (300); match the legacy pages */
+body .userPreferencesPage .MuiTypography-h2 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Grouped lists (library order on Home settings, checkbox lists in
+   dialogs): the details card instead of a flat grey box */
+body .paperList {
+  border: 1px solid var(--sylk-glass-border);
+  border-radius: var(--sylk-radius-m);
+  background-color: rgba(30, 30, 34, 0.45);
+}
+
+/* List icon discs: neutral instead of Jellyfin blue (listview.scss) */
+body .listItemIcon:not(.listItemIcon-transparent) {
+  background-color: var(--sylk-surface-2);
+  color: var(--jf-palette-text-primary);
+}
+
+/* Subtitle appearance preview: rounded, on a neutral gradient instead
+   of Jellyfin's purple-to-blue brand gradient */
+body .subtitleappearance-preview {
+  overflow: hidden;
+  border-radius: var(--sylk-radius-m);
+  /* the brand gradient is an inline style in the template */
+  background: linear-gradient(140deg, #4a4e5a, #1c1d22) !important;
+}
+
+/* Colour picker (subtitle text colour): a rounded swatch inside the
+   field instead of a bare native bar */
+body .emby-input[type="color"] {
+  padding: 5px;
+  cursor: pointer;
+}
+
+body .emby-input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+body .emby-input[type="color"]::-webkit-color-swatch {
+  border: 0;
+  border-radius: 6px;
+}
+
+body .emby-input[type="color"]::-moz-color-swatch {
+  border: 0;
+  border-radius: 6px;
+}
+
+/* Profile header on phones: avatar above name and buttons; side by side
+   the name hit the screen edge and the buttons wrapped */
+@media (max-width: 600px) {
+  body .userPasswordPage .readOnlyContent:has(> .imagePlaceHolder) {
+    flex-direction: column !important; /* inline style in userprofile.tsx */
+  }
+}
+
+/* Quick Connect: centred like the other settings forms */
+body #quickConnectPreferencesPage form {
+  margin-inline: auto;
+}
+
+/* Loading spinner: pearl instead of Jellyfin blue (loading.scss) */
+body :is(.mdl-spinner__layer-1, .mdl-spinner__layer-2, .mdl-spinner__layer-3, .mdl-spinner__layer-4) {
+  border-color: var(--sylk-pearl);
+}
+
+/* ------------------------------------------------------------------ */
 /* 6. Video player OSD                                                 */
 /*    Controls float as one glass panel; sliders lose Jellyfin blue    */
 /*    (emby-slider.scss hardcodes #00a4dc).                            */
