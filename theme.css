@@ -595,166 +595,229 @@ body .navMenuOption-selected {
 }
 
 /* ------------------------------------------------------------------ */
-/* 5. Detail page (desktop)                                            */
-/*    TEST: hero layout switched off (body.sylk-hero-layout never      */
-/*    matches); every detail page uses the poster layout (5a). The     */
-/*    content rules (cards, tracks, play pill) apply to all pages.     */
-/*    Full-bleed backdrop, centred logo/info/buttons, no poster,       */
-/*    overview full width, details + tracks as two cards.              */
-/*    Movies and episodes only: a backdrop is shown                     */
-/*    (.backgroundContainer.withBackdrop) and Jellyfin has hidden both  */
-/*    children lists (it does so explicitly for non-folder items).      */
-/*    Series, seasons, people, studios... keep the original layout.     */
+/* 5. Detail page                                                      */
+/*    One layout for every device, independent of Jellyfin's           */
+/*    layout-desktop / layout-mobile classes (those are picked per     */
+/*    device at load and never change on resize), driven by media and  */
+/*    container queries so it scales live:                             */
+/*      >= 1100px  poster | info | buttons, content below info+buttons */
+/*      700-1100   poster | info, buttons and content stacked beside   */
+/*      < 700      small poster beside info, buttons + content below   */
+/*    The ribbon and primary content boxes become display: contents so */
+/*    poster, info, buttons and content are cells of one grid.         */
 /* ------------------------------------------------------------------ */
 
-/* Backdrop fills the viewport behind the whole page */
-.layout-desktop body.sylk-hero-layout .itemDetailPage .itemBackdrop {
-  position: fixed;
-  inset: 0;
-  height: auto;
-  z-index: 0;
+/* Ambient glow on the fixed background layer, running up behind the
+   transparent header */
+body:has(.itemDetailPage:not(.hide)) .backgroundContainer {
+  background-image:
+    radial-gradient(900px 560px at 12% 0%, rgba(150, 170, 200, 0.16), transparent 70%),
+    radial-gradient(700px 460px at 85% 0%, rgba(200, 170, 150, 0.08), transparent 70%);
 }
 
-/* With "Backdrops" enabled the image comes from the global .backdropContainer,
-   which Jellyfin covers with an 86% opaque layer. Lift it on detail pages;
-   the gradient below takes over. */
-.layout-desktop body.sylk-hero-layout .backgroundContainer.withBackdrop {
+/* No image right under the header, so no dark scrim */
+body:has(.itemDetailPage:not(.hide)) .MuiAppBar-root::before {
   opacity: 0;
 }
 
-/* Readability: darken towards the bottom where the info sits */
-.layout-desktop body.sylk-hero-layout .itemDetailPage .itemBackdrop::after {
+/* When Jellyfin puts the art in .itemBackdrop itself (phones, or desktop
+   with global backdrops off), pin it behind the page and dim it like the
+   global backdrop. On desktop with global backdrops it stays empty. */
+body .itemDetailPage .itemBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  height: auto;
+  margin: 0 !important; /* AppOverrides: margin-top -48px !important on mobile */
+  background-attachment: scroll;
+  pointer-events: none;
+}
+
+body .itemDetailPage .itemBackdrop.lazy-image-fadein-fast::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(11, 11, 13, 0.4) 0%,
-    rgba(11, 11, 13, 0.05) 20%,
-    rgba(11, 11, 13, 0.35) 42%,
-    rgba(11, 11, 13, 0.88) 68%,
-    var(--sylk-bg) 100%
-  );
+  background:
+    radial-gradient(700px 500px at 12% 0%, rgba(150, 170, 200, 0.12), transparent 70%),
+    rgba(11, 11, 13, 0.84);
 }
 
-/* Dim the backdrop further as the page scrolls (scroll-driven animation;
-   browsers without support keep a fixed medium dim) */
-.layout-desktop body.sylk-hero-layout .itemDetailPage .itemBackdrop::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: rgba(11, 11, 13, 0.8);
-  opacity: 0.35;
+/* The title is shown large; Jellyfin's absolutely placed logo would cover it */
+body .itemDetailPage .detailLogo {
+  display: none !important;
 }
 
-@supports (animation-timeline: scroll()) {
-  .layout-desktop body.sylk-hero-layout .itemDetailPage .itemBackdrop::before {
-    opacity: 0;
-    animation: sylk-fade-in linear both;
-    animation-timeline: scroll(root);
-    animation-range: 0 60vh;
-  }
-}
-
-@keyframes sylk-fade-in {
-  to {
-    opacity: 1;
-  }
-}
-
-/* Content starts below the hero area, above the backdrop */
-.layout-desktop body.sylk-hero-layout .itemDetailPage .detailPageWrapperContainer {
-  background: none; /* base .noBackdropTransparency paints it solid */
+/* base .noBackdropTransparency paints the content solid */
+body .itemDetailPage .detailPageWrapperContainer {
   position: relative;
   z-index: 1;
-  margin-top: 50vh;
-}
-
-.layout-desktop body.sylk-hero-layout .itemDetailPage .detailLogo {
-  z-index: 1;
-  top: calc(50vh - 20vh - 1.5rem);
-  left: 3.3%;
-  right: auto;
-  width: min(36vw, 560px);
-  height: 20vh;
-  background-position: left bottom;
-}
-
-/* Ribbon: transparent, left-aligned column */
-.layout-desktop body.sylk-hero-layout .itemDetailPage .detailRibbon {
-  flex-direction: column;
-  align-items: flex-start;
-  height: auto;
-  margin-top: 0;
-  padding-inline: 3.3%;
-  text-align: left;
   background: none;
-  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55); /* legible over bright art */
 }
 
-.layout-desktop body.sylk-hero-layout .itemDetailPage .infoWrapper {
-  flex: none;
+/* --- The grid ------------------------------------------------------ */
+
+body .itemDetailPage .detailPagePrimaryContainer {
+  --sylk-poster-w: clamp(240px, 24vw, 360px);
+  display: grid;
+  grid-template-columns: var(--sylk-poster-w) minmax(0, 1fr) auto;
+  grid-template-areas:
+    "poster info buttons"
+    "poster content content";
+  grid-template-rows: auto 1fr;
+  gap: 1.5rem clamp(1.5rem, 3vw, 3rem);
+  align-items: start;
+  padding: clamp(1rem, 7vh, 5rem) 3.3% 0;
+}
+
+body .itemDetailPage .detailRibbon,
+body .itemDetailPage .detailPagePrimaryContent {
+  display: contents;
+}
+
+body .itemDetailPage .detailPagePrimaryContent::after {
+  display: none; /* clearfix pseudo would become a grid cell */
+}
+
+body .itemDetailPage .infoWrapper {
+  grid-area: info;
+  align-self: end;
+  min-width: 0;
+  padding: 0 !important; /* mobile reserves room for its own poster */
+}
+
+body .itemDetailPage .mainDetailButtons {
+  grid-area: buttons;
+  align-self: end;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  margin: 0;
+  padding: 0 !important; /* mobile poster padding */
+}
+
+body .itemDetailPage .detailSection {
+  grid-area: content;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+/* One poster: the container-level one (.hide-mobile); the mobile copy inside the info is hidden */
+body .itemDetailPage .infoWrapper .detailImageContainer {
+  display: none;
+}
+
+body .itemDetailPage .detailPagePrimaryContainer > .detailImageContainer {
+  grid-area: poster;
+  display: block !important; /* it carries .hide-mobile */
+}
+
+body .itemDetailPage .detailPagePrimaryContainer > .detailImageContainer .card {
+  position: static;
+  float: none;
+  inset: auto;
   width: 100%;
+  max-width: none;
+  margin: 0;
+  filter: none;
 }
 
-.layout-desktop body.sylk-hero-layout .itemDetailPage .nameContainer {
+body .itemDetailPage .detailImageContainer .cardBox,
+body .itemDetailPage .detailImageContainer .cardScalable,
+body .itemDetailPage .detailImageContainer .cardImageContainer {
+  border-radius: 18px;
+}
+
+body .itemDetailPage .detailImageContainer .cardScalable {
+  box-shadow:
+    0 24px 60px -12px rgba(0, 0, 0, 0.7),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* Mid widths: buttons drop under the info */
+@media (max-width: 1099px) {
+  body .itemDetailPage .detailPagePrimaryContainer {
+    grid-template-columns: var(--sylk-poster-w) minmax(0, 1fr);
+    grid-template-areas:
+      "poster info"
+      "poster buttons"
+      "poster content";
+    grid-template-rows: auto auto 1fr;
+    row-gap: 1rem;
+  }
+}
+
+/* Narrow: small poster beside the info, everything else full width */
+@media (max-width: 699px) {
+  body .itemDetailPage .detailPagePrimaryContainer {
+    --sylk-poster-w: 34vw;
+    grid-template-areas:
+      "poster info"
+      "buttons buttons"
+      "content content";
+    grid-template-rows: auto auto auto;
+    column-gap: 1rem;
+    padding: 1rem 5% 0;
+  }
+
+  body .itemDetailPage .detailImageContainer .cardBox,
+  body .itemDetailPage .detailImageContainer .cardScalable,
+  body .itemDetailPage .detailImageContainer .cardImageContainer {
+    border-radius: 12px;
+  }
+
+  /* Play pill takes the row, round buttons below it */
+  body .itemDetailPage .mainDetailButtons .btnPlay {
+    flex: 1 1 100%;
+  }
+}
+
+/* --- Info: title, subtitle, meta ------------------------------------ */
+
+body .itemDetailPage .nameContainer,
+body .itemDetailPage .itemMiscInfo,
+body .itemDetailPage .nameContainer h1,
+body .itemDetailPage .nameContainer h1 .emby-button {
+  justify-content: flex-start;
+  text-align: left; /* mobile centres these; seasons use a link button */
+}
+
+body .itemDetailPage .nameContainer {
   flex-direction: column;
   align-items: flex-start;
-  justify-content: flex-start;
   gap: 0.2em;
 }
 
-/* Typography: large tight title, quieter subtitle and meta */
-.layout-desktop body.sylk-hero-layout .itemDetailPage .nameContainer h1 {
-  font-size: 3em;
+body .itemDetailPage .nameContainer h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 1rem + 1.8vw, 2.6rem);
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 1.1;
   letter-spacing: -0.025em;
+  white-space: normal;
   color: var(--jf-palette-text-primary);
 }
 
-.layout-desktop body.sylk-hero-layout .itemDetailPage .nameContainer .subtitle {
+body .itemDetailPage .nameContainer .subtitle {
   margin: 0;
   padding: 0;
-  font-size: 1.4em;
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.3rem);
   font-weight: 600;
-  letter-spacing: -0.01em;
   color: var(--jf-palette-text-primary);
 }
 
-.layout-desktop body.sylk-hero-layout .itemDetailPage .nameContainer .originalTitle {
+body .itemDetailPage .nameContainer .originalTitle {
   margin: 0;
   font-size: 0.95em;
   font-weight: 400;
   color: var(--jf-palette-text-secondary);
 }
 
-/* The logo already names the item (or series, for episodes) */
-.layout-desktop body.sylk-hero-layout .itemDetailPage:has(.detailLogo:not(.hide)) .nameContainer h1 {
-  display: none;
-}
-
-.layout-desktop body.sylk-hero-layout .itemDetailPage .itemMiscInfo-primary {
-  justify-content: flex-start;
+body .itemDetailPage .itemMiscInfo-primary {
+  flex-wrap: wrap;
   margin-top: 0.5em;
-  font-size: 0.95em;
   color: rgba(235, 235, 245, 0.82);
 }
 
-.layout-desktop body.sylk-hero-layout .itemDetailPage .mainDetailButtons {
-  justify-content: flex-start;
-  gap: 12px;
-  margin: 1.25em 0 0.5em;
-}
-
-.layout-desktop body.sylk-hero-layout .itemDetailPage .mainDetailButtons .detailButton {
-  width: 46px;
-  height: 46px;
-  margin: 0;
-  padding: 0 !important; /* Jellyfin sets .detailButton padding !important */
-  justify-content: center;
-}
+/* --- Buttons --------------------------------------------------------- */
 
 /* Play/Resume: pearl pill with its (localised) title as label */
 body .itemDetailPage .mainDetailButtons .btnPlay {
@@ -787,14 +850,7 @@ body .itemDetailPage .mainDetailButtons .btnPlay::after {
   }
 }
 
-/* No poster on desktop: the backdrop carries the page */
-.layout-desktop body.sylk-hero-layout .itemDetailPage .detailImageContainer {
-  display: none;
-}
-
-.layout-desktop body.sylk-hero-layout .itemDetailPage .detailPagePrimaryContent {
-  padding-left: 3.3%;
-}
+/* --- Content: overview, details and track cards ---------------------- */
 
 /* Overview full width, then details + tracks side by side, then (series)
    Next Up + Seasons side by side. Flex-wrap: a lone card grows to full width. */
@@ -832,6 +888,11 @@ body .itemDetailPage .detailSection:not(:has(> .trackSelections:not(.hide))) > .
   flex-basis: 100%;
 }
 
+/* No details rows (e.g. people): no empty card */
+body .itemDetailPage .detailSection > .itemDetailsGroup:not(:has(.detailsGroupItem)) {
+  display: none;
+}
+
 body .itemDetailPage .detailSection > .nextUpSection {
   flex: 0 0 auto;
 }
@@ -840,27 +901,74 @@ body .itemDetailPage .detailSection > .nextUpSection ~ .detailVerticalSection {
   flex: 1 1 0;
 }
 
+/* Too narrow for two columns (measured on the content, not the screen) */
+@container (max-width: 720px) {
+  body .itemDetailPage .detailSection > .itemDetailsGroup,
+  body .itemDetailPage .detailSection > .trackSelections,
+  body .itemDetailPage .detailSection > .nextUpSection,
+  body .itemDetailPage .detailSection > .nextUpSection ~ .detailVerticalSection {
+    flex-basis: 100%;
+  }
+}
+
 body .itemDetailPage .overview {
-  font-size: 1.05em;
-  line-height: 1.55;
+  max-width: 75ch;
+  font-size: 1.02em;
+  line-height: 1.6;
   color: var(--jf-palette-text-primary);
+}
+
+body .itemDetailPage .overview p {
+  margin: 0 0 0.75em;
+}
+
+/* "Show more": small frosted pill, left under the text */
+body .itemDetailPage .overview-controls {
+  justify-content: flex-start;
+}
+
+body .itemDetailPage .overview-expand {
+  margin: 0.25em 0 0;
+  padding: 0.4em 1em;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  color: var(--jf-palette-text-primary);
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body .itemDetailPage .overview-expand:hover {
+    background: var(--sylk-pearl);
+    color: #111113;
+  }
+}
+
+/* Born / birth place / died: quiet meta lines */
+body .itemDetailPage #itemBirthday,
+body .itemDetailPage #itemBirthLocation,
+body .itemDetailPage #itemDeathDate {
+  margin: 0.35em 0;
+  font-size: 0.95em;
+  color: var(--jf-palette-text-secondary);
+}
+
+body .itemDetailPage #itemBirthLocation a {
+  color: var(--jf-palette-text-primary);
+  font-weight: 600;
 }
 
 body .itemDetailPage .detailSection > .itemDetailsGroup,
 body .itemDetailPage .detailSection > .trackSelections {
   padding: 1rem 1.25rem;
+  /* each row keeps a 0.5rem bottom margin; take it off the padding */
+  padding-bottom: 0.5rem;
   border: 1px solid var(--sylk-glass-border);
   border-radius: var(--sylk-radius-m);
   background-color: rgba(30, 30, 34, 0.45);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
   backdrop-filter: blur(20px) saturate(160%);
-}
-
-/* Each row (details and tracks) keeps a 0.5rem bottom margin; take it off
-   the padding so the content sits optically centred */
-body .itemDetailPage .detailSection > .itemDetailsGroup,
-body .itemDetailPage .detailSection > .trackSelections {
-  padding-bottom: 0.5rem;
 }
 
 /* Label and value share a baseline (they use different line-heights) */
@@ -872,21 +980,20 @@ body .itemDetailPage .detailsGroupItem .label {
   line-height: inherit;
 }
 
+/* Tracks. Jellyfin forces disabled selects to color: inherit !important,
+   so the row carries the colour. */
 body .itemDetailPage .trackSelections .selectContainer {
   position: relative;
   align-items: center;
   width: 100%;
   max-width: none;
   margin: 0 0 0.5em !important; /* base uses !important */
+  color: var(--jf-palette-text-primary);
 }
 
-/* No details rows (e.g. people): no empty card */
-body .itemDetailPage .detailSection > .itemDetailsGroup:not(:has(.detailsGroupItem)) {
-  display: none;
-}
-
-/* Track info: readable weight and colour (disabled = single option, info only) */
+/* readable weight and colour (disabled = single option, info only) */
 body .itemDetailPage .trackSelections .detailTrackSelect {
+  padding: 0.45em 2.4em 0.45em 0.75em;
   text-overflow: ellipsis;
   font-weight: 500;
   color: var(--jf-palette-text-primary);
@@ -894,16 +1001,6 @@ body .itemDetailPage .trackSelections .detailTrackSelect {
 
 body .itemDetailPage .trackSelections .detailTrackSelect:disabled {
   opacity: 1;
-}
-
-/* Jellyfin forces disabled selects to color: inherit !important, so colour the row */
-body .itemDetailPage .trackSelections .selectContainer {
-  color: var(--jf-palette-text-primary);
-}
-
-/* Selects: room to breathe, arrow centred */
-body .itemDetailPage .trackSelections .detailTrackSelect {
-  padding: 0.45em 2.4em 0.45em 0.75em;
 }
 
 body .itemDetailPage .trackSelections .selectArrowContainer {
@@ -942,13 +1039,14 @@ body .itemDetailPage .selectSubtitlesContainer .selectLabel::before {
   content: "subtitles";
 }
 
-/* External links (IMDb, TMDB, ...) on every detail page: small frosted
-   pills. font-size 0 hides the ", " text between the links. */
+/* External links (IMDb, TMDB, ...): small frosted pills.
+   font-size 0 hides the ", " text between the links. */
 body .itemDetailPage .itemExternalLinks {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
+  margin-top: 1em;
   font-size: 0 !important; /* overrides an inline font-size: 92% */
 }
 
@@ -970,254 +1068,6 @@ body .itemDetailPage .itemExternalLinks > a {
     background: var(--sylk-pearl);
     color: #111113;
   }
-}
-
-/* ------------------------------------------------------------------ */
-/* 5a. Original-layout detail pages: series, seasons, people (desktop)  */
-/*     Original Jellyfin structure (portrait left, info right), but   */
-/*     no empty backdrop band or grey ribbon: an ambient glow, a      */
-/*     large name, a rounded portrait and calmer meta.                */
-/* ------------------------------------------------------------------ */
-
-/* Ambient glow on the fixed background layer so it runs up behind the
-   (transparent) header instead of starting below it */
-.layout-desktop body:has(.itemDetailPage:not(.hide)) .backgroundContainer {
-  background-image:
-    radial-gradient(900px 560px at 12% 0%, rgba(150, 170, 200, 0.16), transparent 70%),
-    radial-gradient(700px 460px at 85% 0%, rgba(200, 170, 150, 0.08), transparent 70%);
-}
-
-/* No image under the header here, so no dark scrim either */
-.layout-desktop body:has(.itemDetailPage:not(.hide)) .MuiAppBar-root::before {
-  opacity: 0;
-}
-
-/* The backdrop area is always empty here: keep only a little headroom */
-.layout-desktop body .itemDetailPage .itemBackdrop {
-  height: 24vh;
-}
-
-/* The title is shown large; Jellyfin's absolutely placed logo would sit on top of it */
-.layout-desktop body .itemDetailPage .detailLogo {
-  display: none;
-}
-
-.layout-desktop body .itemDetailPage .detailRibbon {
-  background: none;
-}
-
-/* base .noBackdropTransparency paints the content solid, cutting off the glow */
-.layout-desktop body .itemDetailPage .detailPageWrapperContainer {
-  background: none;
-}
-
-/* On seasons the series name is a link button, which centres its text */
-.layout-desktop body .itemDetailPage .nameContainer,
-.layout-desktop body .itemDetailPage .nameContainer h1,
-.layout-desktop body .itemDetailPage .nameContainer h1 .emby-button {
-  justify-content: flex-start;
-  text-align: left;
-}
-
-.layout-desktop body .itemDetailPage .nameContainer h1 {
-  font-size: 2.6em;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  color: var(--jf-palette-text-primary);
-}
-
-.layout-desktop body .itemDetailPage .detailImageContainer .cardBox,
-.layout-desktop body .itemDetailPage .detailImageContainer .cardScalable,
-.layout-desktop body .itemDetailPage .detailImageContainer .cardImageContainer {
-  border-radius: 18px;
-}
-
-.layout-desktop body .itemDetailPage .detailImageContainer .cardScalable {
-  box-shadow:
-    0 24px 60px -12px rgba(0, 0, 0, 0.7),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-}
-
-body .itemDetailPage .overview {
-  max-width: 75ch;
-  font-size: 1.02em;
-  line-height: 1.6;
-  color: var(--jf-palette-text-primary);
-}
-
-body .itemDetailPage .overview p {
-  margin: 0 0 0.75em;
-}
-
-/* "Show more" (every detail page): small frosted pill, left under the text */
-body .itemDetailPage .overview-controls {
-  justify-content: flex-start;
-}
-
-body .itemDetailPage .overview-expand {
-  margin: 0.25em 0 0;
-  padding: 0.4em 1em;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
-  color: var(--jf-palette-text-primary);
-  font-size: 0.85em;
-  font-weight: 600;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  body .itemDetailPage .overview-expand:hover {
-    background: var(--sylk-pearl);
-    color: #111113;
-  }
-}
-
-/* Born / birth place / died: quiet meta lines */
-.layout-desktop body .itemDetailPage #itemBirthday,
-.layout-desktop body .itemDetailPage #itemBirthLocation,
-.layout-desktop body .itemDetailPage #itemDeathDate {
-  margin: 0.35em 0;
-  font-size: 0.95em;
-  color: var(--jf-palette-text-secondary);
-}
-
-.layout-desktop body .itemDetailPage #itemBirthLocation a {
-  color: var(--jf-palette-text-primary);
-  font-weight: 600;
-}
-
-.layout-desktop body .itemDetailPage .itemExternalLinks {
-  margin-top: 1.25em;
-}
-
-/* ------------------------------------------------------------------ */
-/* 5e. Detail page on mobile (ElegantFin-like)                         */
-/*     Pages whose backdrop has art (movies, episodes, series): a tall */
-/*     backdrop fading into the page, the logo centred on it, no       */
-/*     poster, centred info, a full-width Play pill with the round     */
-/*     buttons below, cards stacked. People keep the default layout.  */
-/* ------------------------------------------------------------------ */
-
-/* Cards and side-by-side sections stack on a narrow screen */
-.layout-mobile body .itemDetailPage .detailSection > .itemDetailsGroup,
-.layout-mobile body .itemDetailPage .detailSection > .trackSelections,
-.layout-mobile body .itemDetailPage .detailSection > .nextUpSection,
-.layout-mobile body .itemDetailPage .detailSection > .nextUpSection ~ .detailVerticalSection {
-  flex-basis: 100%;
-}
-
-.layout-mobile body .itemDetailPage:has(.itemBackdrop.lazy-image-fadein-fast) .itemBackdrop {
-  height: min(118vw, 66vh);
-  background-position: center top;
-}
-
-/* Fade the art into the page */
-.layout-mobile body .itemDetailPage:has(.itemBackdrop.lazy-image-fadein-fast) .itemBackdrop::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(11, 11, 13, 0) 40%, rgba(11, 11, 13, 0.75) 78%, var(--sylk-bg) 100%);
-}
-
-/* Logo centred near the bottom of the art (Jellyfin hides it on mobile) */
-.layout-mobile body .itemDetailPage:has(.itemBackdrop.lazy-image-fadein-fast) .detailLogo:not(.hide) {
-  display: block;
-  z-index: 2;
-  top: calc(min(118vw, 66vh) - 48px - 24vw - 0.75rem);
-  left: 12vw;
-  right: auto;
-  width: 76vw;
-  height: 24vw;
-  background-position: center bottom;
-}
-
-.layout-mobile body .itemDetailPage:has(.itemBackdrop.lazy-image-fadein-fast):has(.detailLogo:not(.hide)) .nameContainer h1 {
-  display: none;
-}
-
-/* No poster: the art carries the page */
-.layout-mobile body .itemDetailPage:has(.itemBackdrop.lazy-image-fadein-fast) .detailImageContainer {
-  display: none;
-}
-
-.layout-mobile body .itemDetailPage:has(.itemBackdrop.lazy-image-fadein-fast) .detailRibbon {
-  margin-top: -0.5rem;
-  padding: 0 5%;
-  background: none;
-  text-align: center;
-}
-
-.layout-mobile body .itemDetailPage:has(.itemBackdrop.lazy-image-fadein-fast) .infoWrapper {
-  padding-left: 0;
-  padding-right: 0;
-}
-
-.layout-mobile body .itemDetailPage:has(.itemBackdrop.lazy-image-fadein-fast) .nameContainer {
-  flex-direction: column;
-  align-items: center;
-  gap: 0.15em;
-}
-
-.layout-mobile body .itemDetailPage:has(.itemBackdrop.lazy-image-fadein-fast) .nameContainer h1 {
-  font-size: 1.9em;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-
-.layout-mobile body .itemDetailPage:has(.itemBackdrop.lazy-image-fadein-fast) .nameContainer .subtitle {
-  margin: 0;
-  padding: 0;
-  font-size: 1.15em;
-  font-weight: 600;
-}
-
-.layout-mobile body .itemDetailPage:has(.itemBackdrop.lazy-image-fadein-fast) .itemMiscInfo-primary {
-  justify-content: center;
-  margin-top: 0.4em;
-  color: rgba(235, 235, 245, 0.82);
-}
-
-/* Full-width Play pill, round buttons centred below */
-.layout-mobile body .itemDetailPage:has(.itemBackdrop.lazy-image-fadein-fast) .mainDetailButtons {
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin: 1rem 0 0.5rem;
-  padding-left: 0;
-}
-
-.layout-mobile body .itemDetailPage:has(.itemBackdrop.lazy-image-fadein-fast) .mainDetailButtons .btnPlay {
-  flex: 1 1 100%;
-  order: -1;
-  height: 48px;
-}
-
-/* Mobile pages without art (people, studios...): default layout, polished */
-.layout-mobile body:has(.itemDetailPage:not(.hide) .itemBackdrop:not(.lazy-image-fadein-fast)) .backgroundContainer {
-  background-image:
-    radial-gradient(500px 420px at 20% 0%, rgba(150, 170, 200, 0.16), transparent 70%),
-    radial-gradient(420px 360px at 90% 0%, rgba(200, 170, 150, 0.08), transparent 70%);
-}
-
-.layout-mobile body .itemDetailPage:not(:has(.itemBackdrop.lazy-image-fadein-fast)) .itemBackdrop {
-  height: 14vh;
-}
-
-.layout-mobile body .itemDetailPage:not(:has(.itemBackdrop.lazy-image-fadein-fast)) .detailRibbon {
-  background: none;
-}
-
-.layout-mobile body .itemDetailPage:not(:has(.itemBackdrop.lazy-image-fadein-fast)) .nameContainer h1 {
-  font-size: 1.8em;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.layout-mobile body .itemDetailPage:not(:has(.itemBackdrop.lazy-image-fadein-fast)) .detailImageContainer .cardBox,
-.layout-mobile body .itemDetailPage:not(:has(.itemBackdrop.lazy-image-fadein-fast)) .detailImageContainer .cardScalable,
-.layout-mobile body .itemDetailPage:not(:has(.itemBackdrop.lazy-image-fadein-fast)) .detailImageContainer .cardImageContainer {
-  border-radius: 14px;
 }
 
 /* ------------------------------------------------------------------ */
