@@ -497,6 +497,20 @@ body .emby-select-withcolor {
   background-color: var(--jf-palette-FilledInput-bg);
 }
 
+/* Checkboxes: rounded; checked fills pearl (primary-main), so the tick
+   takes the dark contrast colour instead of Jellyfin's hardcoded white */
+body .checkboxOutline {
+  border-width: 2px;
+  border-radius: 6px;
+  transition:
+    background-color 0.15s var(--sylk-ease),
+    border-color 0.15s var(--sylk-ease);
+}
+
+body .emby-checkbox:checked + span + .checkboxOutline .checkboxIcon {
+  color: var(--jf-palette-primary-contrastText);
+}
+
 /* Native popups: rows take the popup's own colour, so frame and rows match */
 body .emby-select-withcolor > option {
   background: transparent;
