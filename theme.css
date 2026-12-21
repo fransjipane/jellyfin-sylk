@@ -560,6 +560,20 @@ body .raised.submit:hover {
   background: var(--jf-palette-primary-dark);
 }
 
+/* Legacy list pages (genre, tag, studio, "Show more"): the toolbar's flat
+   text buttons get a round hover pill like the other toolbars */
+body .itemsViewSettingsContainer .button-flat {
+  border-radius: 99px;
+  font-weight: 600;
+  transition: background-color 0.2s var(--sylk-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body .itemsViewSettingsContainer .button-flat:hover {
+    background-color: var(--jf-palette-Button-inheritContainedBg);
+  }
+}
+
 /* Inputs */
 body .emby-input,
 body .emby-textarea,
