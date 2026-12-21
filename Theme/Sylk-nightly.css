@@ -590,6 +590,21 @@ body .emby-checkbox:focus-visible + span + .checkboxOutline {
   outline-offset: 2px;
 }
 
+/* Radios */
+body .mdl-radio.show-focus .mdl-radio__button:focus + .mdl-radio__circles svg :is(.mdl-radio__outer-circle, .mdl-radio__inner-circle) {
+  color: var(--jf-palette-primary-main);
+}
+
+body .mdl-radio__focus-circle {
+  display: none;
+}
+
+body .mdl-radio__button:focus-visible + .mdl-radio__circles {
+  outline: 2px solid var(--sylk-blue);
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
 /* MUI checkboxes: the square SVG is replaced by a drawn box and tick */
 body .MuiCheckbox-root svg {
   visibility: hidden;
