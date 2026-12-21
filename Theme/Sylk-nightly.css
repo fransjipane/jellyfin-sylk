@@ -1557,6 +1557,10 @@ body :is(.guideProgramIndicator, .guide-programTextIcon) {
   padding-inline: 0.5em;
 }
 
+body .mediaInfoTimerIcon {
+  color: #cb272a;
+}
+
 body .newTvProgram {
   background: var(--sylk-pearl);
   color: var(--jf-palette-primary-contrastText);
