@@ -2233,6 +2233,21 @@ body .cardOverlayButton-br .cardOverlayButton svg {
   }
 }
 
+/* Played and favourite (the modern list paints both MUI "error" red) */
+body .cardOverlayButton-br .cardOverlayButton:has(> svg[data-testid="CheckIcon"].MuiSvgIcon-colorError),
+body .cardOverlayButton-br .cardOverlayButton:has(.playstatebutton-icon-played) {
+  background-color: var(--sylk-pearl);
+  color: #111113;
+}
+
+body .cardOverlayButton-br svg[data-testid="CheckIcon"].MuiSvgIcon-colorError {
+  color: #111113;
+}
+
+body .cardOverlayButton-br svg[data-testid="FavoriteIcon"].MuiSvgIcon-colorError {
+  color: #ff375f;
+}
+
 /* Jellyfin Enhanced rating badges: hidden while hovered */
 body .card .je-tag-host {
   transition: opacity 0.2s var(--sylk-ease);
