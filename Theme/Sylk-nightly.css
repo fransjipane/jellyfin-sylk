@@ -1829,6 +1829,17 @@ body .nowPlayingBarPositionContainer {
   }
 }
 
+/* Keyboard focus: inputs are left out of the global ring */
+body .mdl-slider:focus-visible::-webkit-slider-thumb {
+  transform: scale(1);
+  box-shadow: 0 0 0 2px var(--sylk-bg), 0 0 0 4px var(--sylk-blue);
+}
+
+body .mdl-slider:focus-visible::-moz-range-thumb {
+  transform: scale(1);
+  box-shadow: 0 0 0 2px var(--sylk-bg), 0 0 0 4px var(--sylk-blue);
+}
+
 body .nowPlayingBar .mediaButton {
   border-radius: 99px;
 }
