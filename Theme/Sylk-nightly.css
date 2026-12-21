@@ -739,8 +739,14 @@ body .textareaLabelFocused {
   color: var(--jf-palette-text-primary);
 }
 
-/* Keyboard focus ring */
+/* Keyboard focus ring (!important: Jellyfin sets outline: none !important on buttons and cards) */
 body :focus-visible:not(input, textarea, select) {
+  outline: 2px solid var(--sylk-blue) !important;
+  outline-offset: 2px;
+}
+
+/* Card links are clipped by .cardScalable, so the ring goes on it */
+body .cardScalable:has(.cardImageContainer:focus-visible) {
   outline: 2px solid var(--sylk-blue);
   outline-offset: 2px;
 }
