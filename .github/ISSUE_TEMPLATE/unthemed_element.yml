@@ -1,0 +1,33 @@
+name: Unthemed element
+description: A part of Jellyfin still has the default look (for example Jellyfin blue).
+labels: [unthemed]
+body:
+  - type: markdown
+    attributes:
+      value: The admin dashboard, metadata editor and plugin settings pages cannot be themed; Jellyfin loads no custom CSS there.
+  - type: textarea
+    id: where
+    attributes:
+      label: Where is it?
+      description: The page or dialog, how to get there, and a screenshot.
+    validations:
+      required: true
+  - type: input
+    id: sylk
+    attributes:
+      label: Sylk version
+      placeholder: Sylk-v0.1.0.css
+    validations:
+      required: true
+  - type: input
+    id: jellyfin
+    attributes:
+      label: Jellyfin version
+      placeholder: "12.2"
+    validations:
+      required: true
+  - type: textarea
+    id: plugins
+    attributes:
+      label: Plugins
+      description: If the element comes from a plugin, name the plugin and its version.

@@ -1,0 +1,56 @@
+name: Bug report
+description: Something looks broken or behaves wrong with Sylk.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong?
+      description: What you see, and what you expected instead. Add a screenshot.
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Where does it happen?
+      description: The page or dialog, and how to get there.
+      placeholder: "e.g. a movie's detail page → ⋮ menu → Edit metadata"
+    validations:
+      required: true
+  - type: input
+    id: sylk
+    attributes:
+      label: Sylk version
+      description: The file name in your @import line.
+      placeholder: Sylk-v0.1.0.css
+    validations:
+      required: true
+  - type: input
+    id: jellyfin
+    attributes:
+      label: Jellyfin version
+      placeholder: "12.2"
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: Browser or app, and device
+      placeholder: Chrome 140 on Windows 11, 1920×1080
+    validations:
+      required: true
+  - type: textarea
+    id: plugins
+    attributes:
+      label: Plugins and other custom CSS
+      description: Plugins change the page, so this matters. List the ones you use, and any CSS you added after the @import.
+      placeholder: Media Bar, Home Screen Sections
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I read the README's limitations and troubleshooting sections.
+          required: true
+        - label: I searched the existing issues.
+          required: true
