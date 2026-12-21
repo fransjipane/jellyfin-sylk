@@ -1,0 +1,24 @@
+# Changelog
+
+All notable changes to Sylk are listed here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[semantic versioning](https://semver.org/).
+
+## [Unreleased]
+
+First public version, for Jellyfin Web 12.x (Modern layout, dark).
+
+### Added
+
+- Frosted-glass look with pearl-white accents for all content pages and every
+  library tab: movies, shows, music, books, collections and playlists.
+- Detail pages with an optional title logo instead of the text title.
+- Home hero styling for the Media Bar plugin.
+- Glass now-playing bar, queue, lyrics view, volume popup and book reader bars.
+- Video player overlays: on-screen controls, settings menu, Playback Info and
+  Up Next.
+- User settings pages, all dialogs and menus, and the signed-out pages
+  (login, server selection, forgot password).
+- Optional custom header logo: `--sylk-logo`, `--sylk-logo-height` and
+  `--sylk-show-server-name`.
+- Layouts for phones and tablets.
