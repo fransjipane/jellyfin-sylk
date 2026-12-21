@@ -433,11 +433,16 @@ body .mainDetailButtons .btnPlaystate:has(.playstatebutton-icon-played) {
 
 body .playstatebutton-icon-played {
   color: inherit;
-  animation: sylk-pop 0.45s var(--sylk-ease);
 }
 
 body .ratingbutton-icon-withrating {
   color: #ff375f;
+}
+
+/* Pop only on a focused (just clicked) button, not when a page loads with the state on */
+body :focus .playstatebutton-icon-played,
+body :focus .ratingbutton-icon-withrating,
+body .cardOverlayButton:focus > svg.MuiSvgIcon-colorError {
   animation: sylk-pop 0.45s var(--sylk-ease);
 }
 
