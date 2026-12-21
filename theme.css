@@ -560,6 +560,13 @@ body .raised.submit:hover {
   background: var(--jf-palette-primary-dark);
 }
 
+/* Genres tab: its rows scrolled on under the fixed A-Z picker on the
+   right (grid views already keep clear of it); the rows stop before it */
+body .alphaPicker-fixed-right ~ .verticalSection {
+  margin-right: 2.25rem;
+  overflow-x: clip; /* the scroller overflows its section; vertical stays visible for hover lift */
+}
+
 /* Legacy list pages (genre, tag, studio, "Show more"): the toolbar's flat
    text buttons get a round hover pill like the other toolbars */
 body .itemsViewSettingsContainer .button-flat {
