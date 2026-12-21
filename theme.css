@@ -1545,6 +1545,37 @@ body .emby-input[type="color"]::-moz-color-swatch {
   }
 }
 
+/* Login: the form and the secondary buttons (Quick Connect, forgot
+   password) sat straight on the splash poster collage, unreadable over
+   light posters. They become one frosted glass container: the form is its
+   top half, the buttons' wrapper (a sibling element) its bottom half. */
+body .manualLoginForm:not(.hide),
+body .manualLoginForm:not(.hide) ~ .readOnlyContent {
+  box-sizing: border-box;
+  max-width: 32rem;
+  margin-inline: auto;
+  border: 1px solid var(--sylk-glass-border);
+  background-color: var(--sylk-glass);
+  -webkit-backdrop-filter: var(--sylk-blur);
+  backdrop-filter: var(--sylk-blur);
+}
+
+body .manualLoginForm:not(.hide) {
+  margin-bottom: 0;
+  padding: 1.75rem 2rem 0.25rem;
+  border-bottom: 0;
+  border-radius: var(--sylk-radius-l) var(--sylk-radius-l) 0 0;
+  box-shadow: var(--sylk-glass-highlight);
+}
+
+body .manualLoginForm:not(.hide) ~ .readOnlyContent {
+  display: flow-root; /* keeps the first button's top margin inside */
+  margin-top: 0 !important; /* inline margin: .5em auto 1em in login/index.html */
+  padding: 0 2rem 1.5rem;
+  border-top: 0;
+  border-radius: 0 0 var(--sylk-radius-l) var(--sylk-radius-l);
+}
+
 /* Quick Connect: centred like the other settings forms */
 body #quickConnectPreferencesPage form {
   margin-inline: auto;
