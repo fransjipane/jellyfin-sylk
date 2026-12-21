@@ -1212,14 +1212,17 @@ body .itemDetailPage .trackSelections .selectLabel::before {
 
 body .itemDetailPage .selectVideoContainer .selectLabel::before {
   content: "movie";
+  content: "movie" / "";
 }
 
 body .itemDetailPage .selectAudioContainer .selectLabel::before {
   content: "music_note";
+  content: "music_note" / "";
 }
 
 body .itemDetailPage .selectSubtitlesContainer .selectLabel::before {
   content: "subtitles";
+  content: "subtitles" / "";
 }
 
 /* External links */
