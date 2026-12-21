@@ -1,24 +1,8 @@
 /*
- * Sylk — frosted-glass theme for Jellyfin Web 12.x
- * Target: Modern layout, dark only. Pure CSS, loaded via Custom CSS:
- *   @import url("…/theme.css");
- *
- * How Jellyfin 12 themes work (jellyfin-web v12.2, src/themes/_base):
- * - MUI palette lives in CSS variables on `:root, [data-theme="<name>"]`
- *   (--jf-palette-*, --jf-font-*, --jf-shape-borderRadius, --jf-card-borderRadius).
- *   Legacy views read the same variables, so overriding them themes both.
- * - We override on `:root[data-theme]` (specificity 0,2,0) so Sylk wins over
- *   whichever built-in theme is selected.
- * - Component rules are prefixed with `body` so they beat MUI's runtime
- *   emotion classes (.css-xxxx) regardless of stylesheet order.
- *
- * Variables used from Jellyfin (overridden below):
- *   --jf-palette-background-default / -paper (+Channel)
- *   --jf-palette-primary-*  --jf-palette-secondary-*  (accent, focus)
- *   --jf-palette-text-*  --jf-palette-divider  --jf-palette-action-*
- *   --jf-palette-AppBar-*  --jf-palette-FilledInput-*  --jf-palette-Button-*
- *   --jf-palette-SnackbarContent-*  --jf-palette-Tooltip-bg
- *   --jf-font-*  --jf-shape-borderRadius  --jf-card-borderRadius
+ * Sylk — frosted-glass theme for Jellyfin Web 12.x (Modern layout, dark)
+ * Install: Custom CSS → @import url("…/theme.css");
+ * Tokens override :root[data-theme] so they win over the built-in themes;
+ * component rules start with `body` to beat MUI's runtime emotion classes.
  */
 
 /* ------------------------------------------------------------------ */
@@ -38,20 +22,20 @@
   --sylk-surface: #1c1c1f;
   --sylk-surface-2: #2a2a2e;
 
-  /* Accent: Apple-style pearl white for primary actions, blue for focus */
+  /* Accent */
   --sylk-pearl: #f5f5f7;
-  --sylk-blue: #409cff; /* 6.9:1 on --sylk-bg */
+  --sylk-blue: #409cff;
 
   /* Glass */
   --sylk-glass: rgba(30, 30, 34, 0.56);
-  --sylk-glass-strong: rgba(30, 30, 34, 0.74); /* text-heavy layers */
-  --sylk-glass-solid: #1e1e22; /* fallback when there is no blur */
+  --sylk-glass-strong: rgba(30, 30, 34, 0.74);
+  --sylk-glass-solid: #1e1e22;
   --sylk-glass-border: rgba(255, 255, 255, 0.1);
   --sylk-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   --sylk-blur: blur(28px) saturate(180%);
   --sylk-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
 
-  --sylk-play-width: 8rem; /* detail + hero play pills share a width */
+  --sylk-play-width: 8rem;
   --sylk-radius-s: 10px;
   --sylk-radius-m: 14px;
   --sylk-radius-l: 22px;
@@ -67,7 +51,7 @@
   --jf-palette-primary-mainChannel: 245 245 247;
   --jf-palette-primary-light: #ffffff;
   --jf-palette-primary-lightChannel: 255 255 255;
-  --jf-palette-primary-dark: #e5e5ea; /* hover: barely dimmed pearl */
+  --jf-palette-primary-dark: #e5e5ea;
   --jf-palette-primary-darkChannel: 229 229 234;
   --jf-palette-primary-contrastText: #111113;
   --jf-palette-primary-contrastTextChannel: 17 17 19;
@@ -100,7 +84,7 @@
   --jf-shape-borderRadius: var(--sylk-radius-s);
   --jf-card-borderRadius: 12px;
 
-  /* Typography: same metrics as Jellyfin, Apple-ish weights */
+  /* Typography */
   --jf-font-h1: 700 1.8rem/1.15 var(--sylk-font);
   --jf-font-h2: 600 1.5rem/1.2 var(--sylk-font);
   --jf-font-h3: 600 1.17rem/1.2 var(--sylk-font);
@@ -127,8 +111,7 @@
   font-family: var(--sylk-font);
 }
 
-/* MUI components take the theme's Noto font directly, not from the
-   --jf-font-* variables */
+/* MUI ignores --jf-font-*: set the font on its components */
 body .MuiTypography-root,
 body .MuiButtonBase-root,
 body .MuiInputBase-root {
@@ -165,13 +148,10 @@ body .sectionTitle {
 }
 
 /* ------------------------------------------------------------------ */
-/* 3. Glass layers (only what floats above content)                    */
+/* 3. Glass layers                                                     */
 /* ------------------------------------------------------------------ */
 
-/* App bar (includes the sticky library toolbar). MUI swaps colorTransparent
-   (top of page) for colorDefault (scrolled) on the same element, so the
-   glass fades in via transitions. Both states share the same base colour
-   (alpha 0 vs glass) so the fade has no grey flash. */
+/* App bar (MUI swaps colorTransparent for colorDefault on scroll) */
 body .MuiAppBar-root {
   background-color: rgba(30, 30, 34, 0);
   background-image: none;
@@ -193,7 +173,7 @@ body .MuiAppBar-root.MuiAppBar-colorDefault {
   border-bottom-color: var(--sylk-glass-border);
 }
 
-/* Soft scrim at the top of the page, fades out once the glass is in */
+/* App bar scrim */
 body .MuiAppBar-root::before {
   content: "";
   position: absolute;
@@ -239,10 +219,7 @@ body .MuiDrawer-paper {
   border-width: 0 1px 0 0;
 }
 
-/* Form dialogs (Add to playlist, Media info, avatar picker): header and
-   footer were solid #202020 bands on the glass. The header goes clear
-   with a hairline; the footer, which content scrolls under, stays a
-   strip but frosted. Same :not() as Jellyfin's rule to match its weight. */
+/* Form dialog header and footer (same :not() as Jellyfin's rule to match its weight) */
 body .formDialogHeader:not(.formDialogHeader-clear) {
   border-bottom: 1px solid var(--sylk-glass-border);
   background-color: transparent;
@@ -255,8 +232,7 @@ body .formDialogFooter:not(.formDialogFooter-clear) {
   backdrop-filter: var(--sylk-blur);
 }
 
-/* Filter menu (library toolbar): its expandable rows ran edge to edge
-   with dividers; inset and rounded like the other menu rows */
+/* Filter menu */
 body .MuiPopover-paper .MuiAccordion-root {
   background: none;
 }
@@ -275,14 +251,14 @@ body .toast {
   border-radius: 99px;
 }
 
-/* Action sheets (legacy context menus) */
+/* Action sheets */
 body .actionSheet:not(.actionsheet-fullscreen) {
   border-radius: var(
     --sylk-radius-m
   ) !important; /* Jellyfin sets 0.1em !important */
 }
 
-/* Menu rows: inset and rounded inside the container (ElegantFin layout) */
+/* Menu rows */
 body .MuiMenu-paper,
 body .MuiPopover-paper,
 body .actionsheet-not-fullscreen {
@@ -292,7 +268,7 @@ body .actionsheet-not-fullscreen {
 body .MuiMenu-list,
 body .actionsheet-not-fullscreen .actionSheetScroller {
   padding: 8px;
-  box-sizing: border-box; /* the scroller is width: 100%; keep the padding inside */
+  box-sizing: border-box;
 }
 
 body .actionsheet-not-fullscreen .actionSheetContent {
@@ -308,8 +284,7 @@ body .actionsheet-not-fullscreen .actionSheetMenuItem {
 /* 4. Controls                                                         */
 /* ------------------------------------------------------------------ */
 
-/* App bar nav links (text buttons only; the library toolbar's contained
-   buttons live in the same AppBar and keep their own colours) */
+/* App bar nav links */
 body .MuiAppBar-root .MuiButton-text {
   padding: 6px 14px;
   border-radius: 12px;
@@ -331,9 +306,7 @@ body .MuiAppBar-root .MuiIconButton-root:hover {
   background-color: rgba(255, 255, 255, 0.1);
 }
 
-/* Round icon buttons over imagery (detail page, home hero plugin):
-   frosted with a hairline like the info cards, fill white on hover.
-   The hairline is an inset shadow so the button size does not change. */
+/* Round icon buttons over imagery (detail page, hero plugin) */
 body .mainDetailButtons .detailButton,
 body .button-container .detail-button,
 body .button-container .favorite-button {
@@ -359,9 +332,7 @@ body .button-container .favorite-button {
   }
 }
 
-/* Detail page action buttons (every layout): 46px circles with a gap and a
-   centred icon. The movie/episode Play pill overrides this further down.
-   Jellyfin sets .detailButton padding !important. */
+/* Detail page action buttons */
 body .itemDetailPage .mainDetailButtons {
   gap: 10px;
 }
@@ -383,7 +354,7 @@ body .itemDetailPage .mainDetailButtons .detailButton-content {
   margin: 0;
 }
 
-/* Row scroll arrows: same frosted circles, smaller */
+/* Row scroll arrows */
 body .emby-scrollbuttons-button {
   width: 34px;
   height: 34px;
@@ -417,7 +388,7 @@ body .emby-scrollbuttons-button:disabled {
   }
 }
 
-/* Section "More" buttons (person pages etc.): small frosted pill */
+/* Section "More" buttons */
 body .sectionTitleContainer .raised.more {
   min-height: 0;
   margin: 0;
@@ -438,7 +409,7 @@ body .sectionTitleContainer .raised.more {
   }
 }
 
-/* Press feedback: buttons dip when pressed */
+/* Press feedback */
 body .mainDetailButtons .detailButton:active,
 body .button-container .play-button:active,
 body .button-container .detail-button:active,
@@ -454,8 +425,7 @@ body .button-container .play-button:active {
   transform: scale(0.96) !important;
 }
 
-/* Played: the check button fills pearl; favourite: heart turns pink.
-   Both icons pop when the state switches on. */
+/* Played and favourite states */
 body .mainDetailButtons .btnPlaystate:has(.playstatebutton-icon-played) {
   background-color: var(--sylk-pearl);
   color: #111113;
@@ -483,13 +453,13 @@ body .ratingbutton-icon-withrating {
   }
 }
 
-/* Primary buttons: pearl pill with dark text */
+/* Primary buttons */
 body .MuiButton-root,
 body .MuiButtonGroup-root {
   border-radius: 99px;
 }
 
-/* Button groups stay one pill: square the inner edges */
+/* Button groups */
 body .MuiButtonGroup-grouped:not(:last-of-type) {
   border-top-right-radius: 0;
   border-bottom-right-radius: 0;
@@ -517,12 +487,8 @@ body .button-submit {
   font-weight: 600;
 }
 
-/* Jellyfin fills a focused button, and colours hovered tabs, with the
-   secondary colour (Sylk blue), so a clicked Save button stayed blue.
-   Buttons keep their own fill on focus (hover after focus, so it still
-   wins); keyboard focus is the blue :focus-visible ring further down. */
-/* listed separately: :is() would take a[data-role]'s weight and beat
-   .button-submit, which Save buttons carry next to .raised */
+/* Focus: buttons keep their own fill (Jellyfin uses secondary-main on :focus) */
+/* :is() would take a[data-role]'s weight and beat .button-submit */
 body .raised:focus,
 body .fab:focus,
 body a[data-role="button"]:focus {
@@ -548,8 +514,7 @@ body .emby-tab-button:hover {
   color: var(--jf-palette-text-primary);
 }
 
-/* Some forms (forgot password, PIN reset) mark the primary button
-   .raised.submit, which Jellyfin leaves grey: same pearl as .button-submit */
+/* Password reset forms mark their primary button .raised.submit */
 body .raised.submit,
 body .raised.submit:focus {
   background: var(--jf-palette-primary-main);
@@ -560,15 +525,13 @@ body .raised.submit:hover {
   background: var(--jf-palette-primary-dark);
 }
 
-/* Genres tab: its rows scrolled on under the fixed A-Z picker on the
-   right (grid views already keep clear of it); the rows stop before it */
+/* Genres tab: rows stop before the fixed A-Z picker */
 body .alphaPicker-fixed-right ~ .verticalSection {
   margin-right: 2.25rem;
-  overflow-x: clip; /* the scroller overflows its section; vertical stays visible for hover lift */
+  overflow-x: clip;
 }
 
-/* Legacy list pages (genre, tag, studio, "Show more"): the toolbar's flat
-   text buttons get a round hover pill like the other toolbars */
+/* List page toolbar (genre, tag, studio) */
 body .itemsViewSettingsContainer .button-flat {
   border-radius: 99px;
   font-weight: 600;
@@ -593,8 +556,7 @@ body .emby-select-withcolor {
   background-color: var(--jf-palette-FilledInput-bg);
 }
 
-/* Checkboxes: rounded; checked fills pearl (primary-main), so the tick
-   takes the dark contrast colour instead of Jellyfin's hardcoded white */
+/* Checkboxes */
 body .checkboxOutline {
   border-width: 2px;
   border-radius: 6px;
@@ -607,8 +569,7 @@ body .emby-checkbox:checked + span + .checkboxOutline .checkboxIcon {
   color: var(--jf-palette-primary-contrastText);
 }
 
-/* A clicked (focused) unchecked box turned its border blue; keyboard
-   focus gets the ring instead (the real input is a hidden 1px box) */
+/* Checkbox focus (the real input is a hidden 1px box) */
 body .emby-checkbox:focus:not(:checked) + span + .checkboxOutline {
   border-color: currentcolor;
 }
@@ -618,8 +579,7 @@ body .emby-checkbox:focus-visible + span + .checkboxOutline {
   outline-offset: 2px;
 }
 
-/* MUI checkboxes (React pages and dialogs) draw a square SVG; hide it and
-   draw the same rounded box and tick as the legacy checkbox above */
+/* MUI checkboxes: the square SVG is replaced by a drawn box and tick */
 body .MuiCheckbox-root svg {
   visibility: hidden;
 }
@@ -661,8 +621,7 @@ body .MuiCheckbox-root.Mui-disabled::before {
   opacity: 0.4;
 }
 
-/* MUI switches (view settings): on and off barely differed (pearl track
-   at 50% vs grey); on is now clearly lighter, the thumb always pearl */
+/* MUI switches */
 body .MuiSwitch-track {
   opacity: 1;
   background-color: rgba(255, 255, 255, 0.18);
@@ -678,18 +637,16 @@ body .MuiSwitch-thumb {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
 }
 
-/* Native popups: rows take the popup's own colour, so frame and rows match */
+/* Native select popups */
 body .emby-select-withcolor > option {
   background: transparent;
 }
 
-/* Native select popups (and other form widgets) render dark */
 :root {
   color-scheme: dark;
 }
 
-/* Customisable select (Chromium): the option list becomes a glass popover
-   like the menus. Other browsers keep the dark native list. */
+/* Customisable select popover (Chromium; other browsers keep the native list) */
 @supports (appearance: base-select) {
   body .emby-select-withcolor,
   body .emby-select-withcolor::picker(select) {
@@ -738,7 +695,7 @@ body .emby-select-withcolor > option {
   }
 }
 
-/* Input focus: brighter hairline + soft halo instead of the blue border */
+/* Input focus */
 body .emby-input:focus,
 body .emby-textarea:focus,
 body .emby-select-withcolor:focus {
@@ -747,20 +704,20 @@ body .emby-select-withcolor:focus {
   outline: none;
 }
 
-/* Focused field labels: white instead of the blue secondary colour */
+/* Focused field labels */
 body .inputLabelFocused,
 body .selectLabelFocused,
 body .textareaLabelFocused {
   color: var(--jf-palette-text-primary);
 }
 
-/* Keyboard focus: one clear blue ring on everything else */
+/* Keyboard focus ring */
 body :focus-visible:not(input, textarea, select) {
   outline: 2px solid var(--sylk-blue);
   outline-offset: 2px;
 }
 
-/* Selected item in the nav drawer: quiet tint instead of a solid block */
+/* Nav drawer selection */
 body .navMenuOption-selected {
   background: rgba(
     255,
@@ -773,33 +730,20 @@ body .navMenuOption-selected {
 
 /* ------------------------------------------------------------------ */
 /* 5. Detail page                                                      */
-/*    One layout for every device, independent of Jellyfin's           */
-/*    layout-desktop / layout-mobile classes (those are picked per     */
-/*    device at load and never change on resize), driven by media and  */
-/*    container queries so it scales live:                             */
-/*      >= 1100px  poster | info | buttons, content below info+buttons */
-/*      700-1100   poster | info, buttons and content stacked beside   */
-/*      < 700      small poster beside info, buttons + content below   */
-/*    The ribbon and primary content boxes become display: contents so */
-/*    poster, info, buttons and content are cells of one grid.         */
 /* ------------------------------------------------------------------ */
 
-/* Ambient glow on the fixed background layer, running up behind the
-   transparent header */
+/* Ambient glow */
 body:has(.itemDetailPage:not(.hide)) .backgroundContainer {
   background-image:
     radial-gradient(900px 560px at 12% 0%, rgba(150, 170, 200, 0.16), transparent 70%),
     radial-gradient(700px 460px at 85% 0%, rgba(200, 170, 150, 0.08), transparent 70%);
 }
 
-/* No image right under the header, so no dark scrim */
 body:has(.itemDetailPage:not(.hide)) .MuiAppBar-root::before {
   opacity: 0;
 }
 
-/* When Jellyfin puts the art in .itemBackdrop itself (phones, or desktop
-   with global backdrops off), pin it behind the page and dim it like the
-   global backdrop. On desktop with global backdrops it stays empty. */
+/* Backdrop when Jellyfin puts the art in .itemBackdrop (phones, or backdrops off) */
 body .itemDetailPage .itemBackdrop {
   position: fixed;
   inset: 0;
@@ -819,17 +763,12 @@ body .itemDetailPage .itemBackdrop.lazy-image-fadein-fast::after {
     rgba(11, 11, 13, 0.84);
 }
 
-/* Jellyfin's absolutely placed logo would cover the title */
+/* Title logo */
 body .itemDetailPage .detailLogo {
   display: none !important;
 }
 
-/* Title logo in place of the h1, which is the logo's owner: the movie or
-   series, or the series name on season and episode pages. The logo div
-   sits outside the grid, so it is anchored to the info cell, which makes
-   room for it; the text stays for screen readers. Albums are left out:
-   their logo is the artist's, their h1 the album title.
-   Without anchor positioning the logo stays hidden (rule above). */
+/* Replaces the h1, except on albums (the artist's logo); needs anchor positioning */
 @supports (anchor-name: --a) {
   body .itemDetailPage {
     --sylk-logo-h: clamp(56px, 12vh, 130px);
@@ -917,7 +856,7 @@ body .itemDetailPage .detailSection {
   container-type: inline-size;
 }
 
-/* One poster: the container-level one (.hide-mobile); the mobile copy inside the info is hidden */
+/* One poster: hide the mobile copy inside the info */
 body .itemDetailPage .infoWrapper .detailImageContainer {
   display: none;
 }
@@ -949,7 +888,7 @@ body .itemDetailPage .detailImageContainer .cardScalable {
     inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
-/* Mid widths: buttons drop under the info */
+/* Mid widths */
 @media (max-width: 1099px) {
   body .itemDetailPage .detailPagePrimaryContainer {
     grid-template-columns: var(--sylk-poster-w) minmax(0, 1fr);
@@ -962,7 +901,7 @@ body .itemDetailPage .detailImageContainer .cardScalable {
   }
 }
 
-/* Narrow: small poster beside the info, everything else full width */
+/* Narrow */
 @media (max-width: 699px) {
   body .itemDetailPage .detailPagePrimaryContainer {
     --sylk-poster-w: 34vw;
@@ -975,8 +914,6 @@ body .itemDetailPage .detailImageContainer .cardScalable {
     padding: 1rem 5% 0;
   }
 
-  /* bottom-aligned with the title block, so a taller info (title logo,
-     long titles) leaves no gap between poster and Play */
   body .itemDetailPage .detailPagePrimaryContainer > .detailImageContainer {
     align-self: end;
   }
@@ -987,7 +924,6 @@ body .itemDetailPage .detailImageContainer .cardScalable {
     border-radius: 12px;
   }
 
-  /* Play pill takes the row, round buttons below it */
   body .itemDetailPage .mainDetailButtons .btnPlay {
     flex: 1 1 100%;
   }
@@ -1000,7 +936,7 @@ body .itemDetailPage .itemMiscInfo,
 body .itemDetailPage .nameContainer h1,
 body .itemDetailPage .nameContainer h1 .emby-button {
   justify-content: flex-start;
-  text-align: left; /* mobile centres these; seasons use a link button */
+  text-align: left;
 }
 
 body .itemDetailPage .nameContainer {
@@ -1042,15 +978,13 @@ body .itemDetailPage .itemMiscInfo-primary {
 
 /* --- Buttons --------------------------------------------------------- */
 
-/* Play/Resume: pearl pill with its (localised) title as label */
+/* Play / Resume pill */
 body .itemDetailPage .mainDetailButtons .btnPlay {
   width: auto;
   flex-direction: row;
   align-items: center;
   gap: 0.2em;
-  /* Measured: ~26px ink-to-edge on both sides (the play glyph has ~8px of
-     built-in whitespace on its left). !important because Jellyfin sets
-     .detailButton padding !important */
+  /* Jellyfin sets .detailButton padding !important */
   padding: 0 1.75em 0 1.2em !important;
   min-width: var(--sylk-play-width);
   justify-content: center;
@@ -1061,7 +995,6 @@ body .itemDetailPage .mainDetailButtons .btnPlay {
 body .itemDetailPage .mainDetailButtons .btnPlay::after {
   content: attr(title);
   font-weight: 600;
-  /* cap height sat ~1.6px below the icon's centre */
   transform: translateY(-0.1em);
 }
 
@@ -1075,8 +1008,6 @@ body .itemDetailPage .mainDetailButtons .btnPlay::after {
 
 /* --- Content: overview, details and track cards ---------------------- */
 
-/* Overview full width, then details + tracks side by side, then (series)
-   Next Up + Seasons side by side. Flex-wrap: a lone card grows to full width. */
 body .itemDetailPage .detailSection {
   display: flex;
   flex-wrap: wrap;
@@ -1096,8 +1027,8 @@ body .itemDetailPage .detailSection > .detailSectionContent {
 
 body .itemDetailPage .detailSection > .itemDetailsGroup,
 body .itemDetailPage .detailSection > .trackSelections {
-  flex: 1 1 calc(50% - 1rem); /* < half minus gap: avoids subpixel wrap */
-  box-sizing: border-box; /* padding inside the 50% */
+  flex: 1 1 calc(50% - 1rem);
+  box-sizing: border-box;
   max-width: none;
   order: 1;
 }
@@ -1106,12 +1037,12 @@ body .itemDetailPage .detailSection > .trackSelections {
   order: 2;
 }
 
-/* No track card (series, seasons): details take the full row */
+/* No track card: details take the full row */
 body .itemDetailPage .detailSection:not(:has(> .trackSelections:not(.hide))) > .itemDetailsGroup {
   flex-basis: 100%;
 }
 
-/* No details rows (e.g. people): no empty card */
+/* No details rows: no empty card */
 body .itemDetailPage .detailSection > .itemDetailsGroup:not(:has(.detailsGroupItem)) {
   display: none;
 }
@@ -1124,7 +1055,6 @@ body .itemDetailPage .detailSection > .nextUpSection ~ .detailVerticalSection {
   flex: 1 1 0;
 }
 
-/* Too narrow for two columns (measured on the content, not the screen) */
 @container (max-width: 720px) {
   body .itemDetailPage .detailSection > .itemDetailsGroup,
   body .itemDetailPage .detailSection > .trackSelections,
@@ -1145,7 +1075,7 @@ body .itemDetailPage .overview p {
   margin: 0 0 0.75em;
 }
 
-/* "Show more": small frosted pill, left under the text */
+/* "Show more" */
 body .itemDetailPage .overview-controls {
   justify-content: flex-start;
 }
@@ -1168,7 +1098,7 @@ body .itemDetailPage .overview-expand {
   }
 }
 
-/* Born / birth place / died: quiet meta lines */
+/* Born / died */
 body .itemDetailPage #itemBirthday,
 body .itemDetailPage #itemBirthLocation,
 body .itemDetailPage #itemDeathDate {
@@ -1185,7 +1115,6 @@ body .itemDetailPage #itemBirthLocation a {
 body .itemDetailPage .detailSection > .itemDetailsGroup,
 body .itemDetailPage .detailSection > .trackSelections {
   padding: 1rem 1.25rem;
-  /* each row keeps a 0.5rem bottom margin; take it off the padding */
   padding-bottom: 0.5rem;
   border: 1px solid var(--sylk-glass-border);
   border-radius: var(--sylk-radius-m);
@@ -1194,7 +1123,6 @@ body .itemDetailPage .detailSection > .trackSelections {
   backdrop-filter: blur(20px) saturate(160%);
 }
 
-/* Label and value share a baseline (they use different line-heights) */
 body .itemDetailPage .detailsGroupItem {
   align-items: baseline;
 }
@@ -1203,8 +1131,7 @@ body .itemDetailPage .detailsGroupItem .label {
   line-height: inherit;
 }
 
-/* Tracks. Jellyfin forces disabled selects to color: inherit !important,
-   so the row carries the colour. */
+/* Tracks (Jellyfin forces disabled selects to color: inherit !important) */
 body .itemDetailPage .trackSelections .selectContainer {
   position: relative;
   align-items: center;
@@ -1214,7 +1141,6 @@ body .itemDetailPage .trackSelections .selectContainer {
   color: var(--jf-palette-text-primary);
 }
 
-/* readable weight and colour (disabled = single option, info only) */
 body .itemDetailPage .trackSelections .detailTrackSelect {
   padding: 0.45em 2.4em 0.45em 0.75em;
   text-overflow: ellipsis;
@@ -1232,7 +1158,7 @@ body .itemDetailPage .trackSelections .selectArrowContainer {
   transform: translateY(-50%);
 }
 
-/* Track labels as icons (text stays for screen readers) */
+/* Track labels as icons */
 body .itemDetailPage .trackSelections .selectLabel {
   display: flex;
   align-items: center;
@@ -1262,8 +1188,7 @@ body .itemDetailPage .selectSubtitlesContainer .selectLabel::before {
   content: "subtitles";
 }
 
-/* External links (IMDb, TMDB, ...): small frosted pills.
-   font-size 0 hides the ", " text between the links. */
+/* External links */
 body .itemDetailPage .itemExternalLinks {
   display: flex;
   flex-wrap: wrap;
@@ -1295,18 +1220,15 @@ body .itemDetailPage .itemExternalLinks > a {
 
 /* ------------------------------------------------------------------ */
 /* 5b. Home hero (media bar plugin)                                    */
-/*     The slideshow stays fixed behind the page; while scrolling a    */
-/*     blur + dim layer fades in, so the rows sit on a blurred copy of */
-/*     the backdrop instead of hitting a hard edge. Needs scroll-driven */
-/*     animations; other browsers keep the plugin's default.           */
+/* Depends on the Media Bar plugin; the scroll blur needs scroll()     */
 /* ------------------------------------------------------------------ */
 
-/* Controls match the detail page: 46px high (plugin sizes them via --mq-control) */
+/* Controls 46px (the plugin sizes them via --mq-control) */
 .layout-desktop body #slides-container.layout-marquee {
   --mq-control: 46px;
 }
 
-/* Play pill: same size and type as the detail page */
+/* Play pill */
 body .button-container .play-button {
   min-width: var(--sylk-play-width);
   height: 46px;
@@ -1341,7 +1263,7 @@ body .button-container .play-button {
     animation-range: 0 70vh;
   }
 
-  /* Hero text and buttons fade out and stop taking clicks once scrolled */
+  /* Hero fades out on scroll */
   .layout-desktop body #slides-container .slide-content {
     animation: sylk-hero-out linear both;
     animation-timeline: scroll(root);
@@ -1349,17 +1271,14 @@ body .button-container .play-button {
   }
 }
 
-/* Phones: the plugin's settings and pause controls sat on the top edge
-   of the glass card; they move up under the header */
+/* Phones: plugin controls under the header */
 @media (max-width: 600px) {
   body #slides-container .ss-chrome {
     top: calc(env(safe-area-inset-top) + 4.25rem);
   }
 }
 
-/* On narrow portrait screens the plugin keeps the spec line on one row
-   and ellipsises the genres, but the age rating badge got cut and the
-   runtime wrapped instead; everything but the genres keeps its size */
+/* Spec line: only the genres shrink (the plugin ellipsises them) */
 body #slides-container.layout-marquee .spec-line > :not(.spec-genre) {
   flex-shrink: 0;
   white-space: nowrap;
@@ -1408,7 +1327,6 @@ body .MuiAppBar-root .MuiStack-root > a[href="#/"] img {
 
 /* ------------------------------------------------------------------ */
 /* 5d. Search                                                          */
-/*     A large glass pill with the icon inside; results rise in.       */
 /* ------------------------------------------------------------------ */
 
 body .searchFieldsInner {
@@ -1417,17 +1335,16 @@ body .searchFieldsInner {
   margin: 1.25rem auto 0.5rem;
 }
 
-/* the field's container carries a bottom margin; drop it so the icon centres */
 body .searchFieldsInner .inputContainer {
   margin: 0;
 }
 
-/* Seerr plugin icon inside the field: re-centre for the new height */
+/* Seerr plugin icon */
 body .searchFieldsInner .jellyseerr-icon {
   top: 50% !important; /* plugin positions it with a fixed offset */
 }
 
-/* empty label above the field adds a 20px offset: take it out of flow (still read by screen readers) */
+/* Empty label offsets the field by 20px: out of flow, still read by screen readers */
 body .searchFieldsInner .inputLabel {
   position: absolute;
   margin: 0;
@@ -1473,7 +1390,7 @@ body .searchFieldsInner:focus-within .searchfields-icon {
   transform: scale(1.08);
 }
 
-/* Results and suggestions rise in (staggered where sibling-index() exists) */
+/* Results animation (staggered where sibling-index() exists) */
 body .searchResults > .verticalSection,
 body .searchSuggestions {
   animation: sylk-rise 0.4s var(--sylk-ease) both;
@@ -1495,8 +1412,7 @@ body .searchResults .card {
 /* 5e. Settings pages                                                  */
 /* ------------------------------------------------------------------ */
 
-/* React settings pages (Display) use MUI filled inputs: rounded all
-   round with a hairline and no underline, like the legacy fields */
+/* MUI filled inputs */
 body .MuiFilledInput-root {
   border: 1px solid var(--jf-palette-FilledInput-borderColor);
   border-radius: var(--sylk-radius-s);
@@ -1515,33 +1431,30 @@ body .MuiFilledInput-root.Mui-focused {
   box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
 }
 
-/* the underline carried the error state; the hairline takes it over */
 body .MuiFilledInput-root.Mui-error {
   border-color: var(--jf-palette-error-main);
 }
 
-/* Their section headings are light (300); match the legacy pages */
+/* MUI section headings */
 body .userPreferencesPage .MuiTypography-h2 {
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 
-/* Grouped lists (library order on Home settings, checkbox lists in
-   dialogs): the details card instead of a flat grey box */
+/* Grouped lists */
 body .paperList {
   border: 1px solid var(--sylk-glass-border);
   border-radius: var(--sylk-radius-m);
   background-color: rgba(30, 30, 34, 0.45);
 }
 
-/* List icon discs: neutral instead of Jellyfin blue (listview.scss) */
+/* List icon discs */
 body .listItemIcon:not(.listItemIcon-transparent) {
   background-color: var(--sylk-surface-2);
   color: var(--jf-palette-text-primary);
 }
 
-/* Subtitle appearance preview: rounded, on a neutral gradient instead
-   of Jellyfin's purple-to-blue brand gradient */
+/* Subtitle appearance preview */
 body .subtitleappearance-preview {
   overflow: hidden;
   border-radius: var(--sylk-radius-m);
@@ -1549,8 +1462,7 @@ body .subtitleappearance-preview {
   background: linear-gradient(140deg, #4a4e5a, #1c1d22) !important;
 }
 
-/* Colour picker (subtitle text colour): a rounded swatch inside the
-   field instead of a bare native bar */
+/* Colour picker */
 body .emby-input[type="color"] {
   padding: 5px;
   cursor: pointer;
@@ -1570,18 +1482,14 @@ body .emby-input[type="color"]::-moz-color-swatch {
   border-radius: 6px;
 }
 
-/* Profile header on phones: avatar above name and buttons; side by side
-   the name hit the screen edge and the buttons wrapped */
+/* Profile header on phones */
 @media (max-width: 600px) {
   body .userPasswordPage .readOnlyContent:has(> .imagePlaceHolder) {
     flex-direction: column !important; /* inline style in userprofile.tsx */
   }
 }
 
-/* Login: the form and the secondary buttons (Quick Connect, forgot
-   password) sat straight on the splash poster collage, unreadable over
-   light posters. They become one frosted glass container: the form is its
-   top half, the buttons' wrapper (a sibling element) its bottom half. */
+/* Login: form and buttons are two sibling halves of one glass container */
 body .manualLoginForm:not(.hide),
 body .manualLoginForm:not(.hide) ~ .readOnlyContent {
   box-sizing: border-box;
@@ -1609,20 +1517,18 @@ body .manualLoginForm:not(.hide) ~ .readOnlyContent {
   border-radius: 0 0 var(--sylk-radius-l) var(--sylk-radius-l);
 }
 
-/* Quick Connect: centred like the other settings forms */
+/* Quick Connect */
 body #quickConnectPreferencesPage form {
   margin-inline: auto;
 }
 
-/* Loading spinner: pearl instead of Jellyfin blue (loading.scss) */
+/* Loading spinner */
 body :is(.mdl-spinner__layer-1, .mdl-spinner__layer-2, .mdl-spinner__layer-3, .mdl-spinner__layer-4) {
   border-color: var(--sylk-pearl);
 }
 
 /* ------------------------------------------------------------------ */
 /* 6. Video player OSD                                                 */
-/*    Controls float as one glass panel; sliders lose Jellyfin blue    */
-/*    (emby-slider.scss hardcodes #00a4dc).                            */
 /* ------------------------------------------------------------------ */
 
 body .skinHeader-withBackground.osdHeader {
@@ -1655,7 +1561,7 @@ body .videoOsdBottom .paper-icon-button-light {
   border-radius: 99px;
 }
 
-/* Sliders (seek bar, volume, other emby sliders): pearl instead of blue */
+/* Sliders */
 body .mdl-slider {
   color: var(--sylk-pearl);
 }
@@ -1698,8 +1604,7 @@ body .skip-button-container button {
   }
 }
 
-/* Volume (and brightness) popup: a glass tile with a pearl level bar
-   instead of a black box and Jellyfin blue (iconosd.scss) */
+/* Volume popup */
 body .iconOsd {
   border: 1px solid var(--sylk-glass-border);
   border-radius: var(--sylk-radius-l);
@@ -1722,8 +1627,7 @@ body .iconOsdProgressInner {
   background: var(--sylk-pearl);
 }
 
-/* Playback Info (player stats overlay): a glass card instead of a flat
-   dark box (playerstats.scss) */
+/* Playback info */
 body .playerStats {
   padding: 0.75em 1em;
   border: 1px solid var(--sylk-glass-border);
@@ -1734,8 +1638,7 @@ body .playerStats {
   box-shadow: var(--sylk-glass-highlight), var(--sylk-shadow);
 }
 
-/* Up next: a glass card (it was a square 70% black box that vanished
-   into dark credits); Start Now is the primary action */
+/* Up next */
 body .upNextContainer {
   padding: 1.25em 1.5em;
   border: 1px solid var(--sylk-glass-border);
@@ -1757,11 +1660,8 @@ body .upNextDialog-button.btnStartNow {
 }
 
 /* ------------------------------------------------------------------ */
-/* 6b. Book reader OSD (epub, pdf and comics share BookOsd)            */
-/*     The page itself is an epub.js iframe that custom CSS can't      */
-/*     reach. Reserving space for the bars would show #bookPlayer's    */
-/*     white background in dark mode, so the bars float as glass pills */
-/*     that blur the text beneath them and auto-hide like the video OSD.*/
+/* 6b. Book reader                                                     */
+/* The page is an epub.js iframe: only the bars can be styled          */
 /* ------------------------------------------------------------------ */
 
 body .bookOsdRow {
@@ -1771,7 +1671,6 @@ body .bookOsdRow {
   background-color: var(--sylk-glass-strong);
   -webkit-backdrop-filter: var(--sylk-blur);
   backdrop-filter: var(--sylk-blur);
-  /* tighter than --sylk-shadow, which smudges grey on the light page theme */
   box-shadow: var(--sylk-glass-highlight), 0 4px 16px rgba(0, 0, 0, 0.25);
   color: var(--jf-palette-text-primary);
 }
@@ -1784,9 +1683,7 @@ body .bookOsdRow .paper-icon-button-light {
 /* 6c. Music: now playing bar and lyrics                               */
 /* ------------------------------------------------------------------ */
 
-/* The footer becomes a transparent dock (its solid paper background
-   left the bar's glass nothing to blur); the bar floats inside it.
-   The 5em bottom padding Jellyfin gives pages still clears it. */
+/* Now playing bar */
 body .appfooter {
   padding: 0 calc(0.75rem + env(safe-area-inset-right))
     calc(0.75rem + env(safe-area-inset-bottom))
@@ -1803,7 +1700,6 @@ body .nowPlayingBar {
   border-radius: var(--sylk-radius-l);
 }
 
-/* Cover: a rounded square instead of a contained image in a wide box */
 body .nowPlayingBar .nowPlayingImage {
   width: 2.75em;
   height: 2.75em;
@@ -1812,13 +1708,11 @@ body .nowPlayingBar .nowPlayingImage {
   background-size: cover;
 }
 
-/* Seek bar runs along the top edge, inside the rounded corners */
 body .nowPlayingBarPositionContainer {
   left: var(--sylk-radius-l);
   right: var(--sylk-radius-l);
 }
 
-/* Thumb only appears while pointing at the bar (touch keeps it) */
 @media (hover: hover) and (pointer: fine) {
   body .nowPlayingBarPositionSlider::-webkit-slider-thumb {
     transform: scale(0);
@@ -1845,10 +1739,7 @@ body .nowPlayingBarCurrentTime {
   font-variant-numeric: tabular-nums;
 }
 
-/* Lyrics: the current line in pearl, everything else dimmed. Synced
-   lines are buttons, which don't inherit the page font by default.
-   Even gaps between lines, wrapped or not; an empty line (instrumental
-   break) still keeps one line of height. */
+/* Lyrics (synced lines are buttons and do not inherit the font) */
 body .lyricsContainer {
   padding-inline: 0.75rem;
 }
@@ -1882,8 +1773,7 @@ body .lyricsLine.futureLyric {
   }
 }
 
-/* Play queue page: cover and title read like the detail page; the list
-   below shares the track list card (section 7) */
+/* Play queue page */
 body .nowPlayingPage .remoteControlContent {
   padding-top: 1.5rem;
 }
@@ -1909,7 +1799,6 @@ body .nowPlayingPage :is(.positionTime, .runtime) {
   font-variant-numeric: tabular-nums;
 }
 
-/* The filled-circle play/pause icon turns pearl, like the Play pill */
 body .nowPlayingPage .btnPlayPause {
   color: var(--sylk-pearl);
 }
@@ -1918,16 +1807,13 @@ body .nowPlayingPage .paper-icon-button-light {
   border-radius: 99px;
 }
 
-/* Mobile layout: the list is an absolute overlay over the cover; keep it
-   off the screen edges (left/right do nothing on the static desktop list;
-   one class more than Jellyfin's .layout-mobile .playlistSection .playlist) */
+/* Mobile queue list (absolute overlay; one class more than Jellyfin's rule) */
 body .playlistSection .playlist.nowPlayingPlaylist {
   left: 0.75rem;
   right: 0.75rem;
 }
 
-/* Mobile layout's fixed button row under the list becomes glass. Tied
-   to .layout-mobile because that is where Jellyfin makes it a fixed bar */
+/* Mobile queue button row (a fixed bar only in .layout-mobile) */
 .layout-mobile body .playlistSectionButton {
   border-top: 1px solid var(--sylk-glass-border);
   background-color: var(--sylk-glass-strong);
@@ -1939,8 +1825,7 @@ body .playlistSection .playlist.nowPlayingPlaylist {
 /* 7. Cards                                                            */
 /* ------------------------------------------------------------------ */
 
-/* Placeholders (folders, people without a photo): neutral surfaces
-   instead of Jellyfin's five blues (themes/dark/theme.scss) */
+/* Placeholders */
 body .defaultCardBackground1 {
   background-color: #1c1c1f;
 }
@@ -1975,7 +1860,6 @@ body .cardBox:not(.visualCardBox) .cardScalable {
 @media (hover: hover) and (pointer: fine) {
   body .card:hover .cardBox:not(.visualCardBox) .cardScalable {
     transform: translateY(-3px);
-    /* compact: scrollers clip anything larger into a hard-edged band */
     box-shadow: 0 8px 14px -6px rgba(0, 0, 0, 0.6);
   }
 }
@@ -1988,7 +1872,7 @@ body .cardText-secondary {
   color: var(--jf-palette-text-secondary);
 }
 
-/* Card captions: left-aligned, title semibold, meta smaller and quieter */
+/* Card captions */
 body .cardBox > .cardText {
   padding-inline: 2px;
   text-align: left !important; /* .cardTextCentered sets center !important */
@@ -2006,8 +1890,7 @@ body .cardBox > .cardText-secondary {
 }
 
 /* ------------------------------------------------------------------ */
-/* Episode list (season page): a grid of cards instead of rows.        */
-/* No backdrop blur here: glass on every grid card costs too much GPU. */
+/* Episode list (season page)                                          */
 /* ------------------------------------------------------------------ */
 
 body .itemDetailPage .vertical-list:has(> .listItem-largeImage) {
@@ -2053,12 +1936,12 @@ body .itemDetailPage .listItem-largeImage .listItemImage {
   background-size: cover;
 }
 
-/* Play: small pearl circle bottom-left, appears on hover (like cards) */
+/* Episode play button */
 body .itemDetailPage .listItem-largeImage .listItemImageButton {
   position: absolute;
   left: 0.75em;
   bottom: 0.75em;
-  width: 32px; /* same as the card play button on the home page */
+  width: 32px;
   height: 32px;
   margin: 0;
   padding: 0;
@@ -2084,8 +1967,7 @@ body .itemDetailPage .listItem-largeImage .listItemImageButton-icon {
   background: none;
 }
 
-/* hover or keyboard focus only: after a click the button keeps focus,
-   so :focus-within would leave the play button stuck */
+/* Hover or keyboard focus only (a clicked button keeps focus) */
 body .itemDetailPage .listItem-largeImage:hover .listItemImageButton,
 body .itemDetailPage .listItem-largeImage:has(:focus-visible) .listItemImageButton {
   opacity: 1;
@@ -2167,14 +2049,11 @@ body .itemDetailPage .listItem-largeImage .listItemButton:has(.playstatebutton-i
 }
 
 /* ------------------------------------------------------------------ */
-/* Track lists (album, playlist, play queue): one glass card like the  */
-/* details card, rows with inset hairlines that give way to a rounded  */
-/* hover tint. Library list views (Songs) share the rows, no card.     */
-/* Episode lists (large images) are the grid above.                   */
+/* Track lists (album, playlist, play queue, songs)                    */
 /* ------------------------------------------------------------------ */
 
 body :is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listItem-largeImage)), .nowPlayingPlaylist) {
-  padding: 0.375rem; /* also drops .padded-right, so it lines up with the card above */
+  padding: 0.375rem; /* also drops .padded-right */
   border: 1px solid var(--sylk-glass-border);
   border-radius: var(--sylk-radius-m);
   background-color: rgba(30, 30, 34, 0.45);
@@ -2190,15 +2069,13 @@ body :is(:is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listIte
 }
 
 body :is(:is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listItem-largeImage)), .nowPlayingPlaylist) > .listItem, .vertical-list > .MuiBox-root > .listItem) + .listItem {
-  /* a straight hairline that stops short of the rounded corners */
   background-image: linear-gradient(rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.06));
   background-position: top center;
   background-size: calc(100% - 2 * var(--sylk-radius-s)) 1px;
   background-repeat: no-repeat;
 }
 
-/* Play queue: the current track (Jellyfin swaps its cover for an
-   equaliser icon) gets a steady tint */
+/* Play queue: current track */
 body :is(:is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listItem-largeImage)), .nowPlayingPlaylist) > .listItem, .vertical-list > .MuiBox-root > .listItem):has(.playlistIndexIndicatorImage) {
   background-color: rgba(255, 255, 255, 0.1);
 }
@@ -2214,8 +2091,7 @@ body :is(:is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listIte
   }
 }
 
-/* Touch: Jellyfin's own .listItem:hover tint would stick to the last
-   tapped row */
+/* Touch: Jellyfin's .listItem:hover would stick */
 @media (hover: none) {
   body :is(:is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listItem-largeImage)), .nowPlayingPlaylist) > .listItem, .vertical-list > .MuiBox-root > .listItem):hover:not(:has(.playlistIndexIndicatorImage)) {
     background-color: transparent;
@@ -2250,14 +2126,13 @@ body :is(:is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listIte
   border-radius: 99px;
 }
 
-/* Duration reads as plain text, not a bordered badge (modern list) */
+/* Duration (modern list) */
 body :is(:is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listItem-largeImage)), .nowPlayingPlaylist) > .listItem, .vertical-list > .MuiBox-root > .listItem) .listItemMediaInfo .mediaInfoText {
   padding: 0;
   border: 0;
 }
 
-/* Action icons dimmed like the album list; the modern list draws them
-   white. A favourite (MUI colour "error") gets the same pink heart. */
+/* Action icons (MUI "error" = favourite) */
 body :is(:is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listItem-largeImage)), .nowPlayingPlaylist) > .listItem, .vertical-list > .MuiBox-root > .listItem) .listItemButton:not(.MuiIconButton-colorError) {
   color: var(--jf-palette-text-secondary);
 }
@@ -2272,20 +2147,18 @@ body :is(:is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listIte
   }
 }
 
-/* Jellyfin shows the overlay on :focus-within too, so it stays up after
-   clicking one of its buttons; hide it again unless hovered or keyboard-focused */
+/* Jellyfin keeps the overlay on :focus-within; hide it after a click */
 body .card-hoverable:focus-within:not(:hover):not(:has(:focus-visible)) .cardOverlayContainer,
 body .card-hoverable:focus-within:not(:hover):not(:has(:focus-visible)) .cardOverlayButton-hover {
   opacity: 0;
 }
 
-/* Card hover: soft bottom scrim instead of a flat 50% black layer */
+/* Card hover scrim */
 body .cardOverlayContainer {
   background: linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 55%);
 }
 
-/* Play button: small pearl circle bottom-left that slides in on hover
-   (Jellyfin centres a big 3em dark circle) */
+/* Card play button */
 body .cardOverlayContainer > .cardOverlayFab-primary {
   top: auto;
   left: 0.6em;
@@ -2314,18 +2187,16 @@ body .card:has(:focus-visible) .cardOverlayContainer > .cardOverlayFab-primary {
 
 body .cardOverlayContainer > .cardOverlayFab-primary:hover {
   background-color: #fff;
-  color: #111113; /* base .paper-icon-button-light:hover paints the icon pearl */
+  color: #111113;
   transform: scale(1.08);
 }
 
-
-/* The portrait on a detail page is a card too, but not something to hover */
+/* Detail page portrait: no hover */
 body .detailImageContainer .card:hover .cardBox .cardScalable {
   transform: none;
 }
 
-/* Corner buttons (played, favourite, more): same frosted circles as the
-   detail page buttons */
+/* Corner buttons */
 body .cardOverlayButton-br {
   gap: 6px;
   padding: 0 0.5em 0.5em 0;
@@ -2357,8 +2228,7 @@ body .cardOverlayButton-br .cardOverlayButton svg {
   }
 }
 
-/* Plugin rating badges (Jellyfin Enhanced) sit in the same corner:
-   step aside while the card is hovered */
+/* Jellyfin Enhanced rating badges: hidden while hovered */
 body .card .je-tag-host {
   transition: opacity 0.2s var(--sylk-ease);
 }
@@ -2368,8 +2238,7 @@ body .card:focus-within .je-tag-host {
   opacity: 0;
 }
 
-/* Scenes (chapter cards): no outer shadow (other cards have none) and a
-   full-width gradient caption instead of a small black box in the corner */
+/* Scenes (chapter cards) */
 body .chapterCard .cardContent-shadow {
   box-shadow: none;
 }
@@ -2403,7 +2272,7 @@ body .chapterCard .innerCardFooter .cardText:first-child {
   color: var(--jf-palette-text-primary);
 }
 
-/* Timestamp: small frosted chip */
+/* Timestamp chip */
 body .chapterCard .innerCardFooter .cardText:last-child:not(:first-child) {
   flex: none;
   padding: 0.15em 0.55em;
@@ -2417,7 +2286,7 @@ body .chapterCard .innerCardFooter .cardText:last-child:not(:first-child) {
   text-shadow: none;
 }
 
-/* Count / played indicators: small pearl chips */
+/* Count and played indicators */
 body .countIndicator,
 body .playedIndicator {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
