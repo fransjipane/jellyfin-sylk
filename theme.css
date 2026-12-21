@@ -548,6 +548,18 @@ body .emby-tab-button:hover {
   color: var(--jf-palette-text-primary);
 }
 
+/* Some forms (forgot password, PIN reset) mark the primary button
+   .raised.submit, which Jellyfin leaves grey: same pearl as .button-submit */
+body .raised.submit,
+body .raised.submit:focus {
+  background: var(--jf-palette-primary-main);
+  color: var(--jf-palette-primary-contrastText);
+}
+
+body .raised.submit:hover {
+  background: var(--jf-palette-primary-dark);
+}
+
 /* Inputs */
 body .emby-input,
 body .emby-textarea,
