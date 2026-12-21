@@ -1,6 +1,7 @@
 /*
  * Sylk — frosted-glass theme for Jellyfin Web 12.x (Modern layout, dark)
- * Install: Custom CSS → @import url("…/theme.css");
+ * Nightly build: follows main and may change at any time.
+ * Install and versions: https://github.com/fransjipane/jellyfin-sylk#readme
  * Tokens override :root[data-theme] so they win over the built-in themes;
  * component rules start with `body` to beat MUI's runtime emotion classes.
  */
