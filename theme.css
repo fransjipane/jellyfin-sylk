@@ -1727,6 +1727,28 @@ body .playerStats {
   box-shadow: var(--sylk-glass-highlight), var(--sylk-shadow);
 }
 
+/* Up next: a glass card (it was a square 70% black box that vanished
+   into dark credits); Start Now is the primary action */
+body .upNextContainer {
+  padding: 1.25em 1.5em;
+  border: 1px solid var(--sylk-glass-border);
+  border-radius: var(--sylk-radius-l);
+  background-color: var(--sylk-glass-strong);
+  -webkit-backdrop-filter: var(--sylk-blur);
+  backdrop-filter: var(--sylk-blur);
+  box-shadow: var(--sylk-glass-highlight), var(--sylk-shadow);
+}
+
+body .upNextDialog-button {
+  border-radius: 99px;
+  background: var(--jf-palette-Button-inheritContainedBg);
+}
+
+body .upNextDialog-button.btnStartNow {
+  background: var(--jf-palette-primary-main);
+  color: var(--jf-palette-primary-contrastText);
+}
+
 /* ------------------------------------------------------------------ */
 /* 6b. Book reader OSD (epub, pdf and comics share BookOsd)            */
 /*     The page itself is an epub.js iframe that custom CSS can't      */
