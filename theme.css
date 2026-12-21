@@ -232,6 +232,11 @@ body .formDialogFooter:not(.formDialogFooter-clear) {
   backdrop-filter: var(--sylk-blur);
 }
 
+/* New Collection: room between the intro text and the fields */
+body .newCollectionForm .newCollectionInfo {
+  margin-top: 1.5em;
+}
+
 /* Filter menu */
 body .MuiPopover-paper .MuiAccordion-root {
   background: none;
