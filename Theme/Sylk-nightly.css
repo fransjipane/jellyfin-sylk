@@ -197,6 +197,7 @@ body .MuiDrawer-paper,
 body .MuiDialog-paper,
 body .dialog:not(.dialog-fullscreen),
 body .toast,
+body .subtitleSyncContainer,
 body .nowPlayingBar {
   background-color: var(--sylk-glass-strong);
   background-image: none;
@@ -1685,6 +1686,11 @@ body .skip-button-container button {
     background-color: var(--sylk-pearl);
     color: #111113;
   }
+}
+
+/* Subtitle offset */
+body .subtitleSyncContainer {
+  border-radius: var(--sylk-radius-l);
 }
 
 /* Volume popup */
