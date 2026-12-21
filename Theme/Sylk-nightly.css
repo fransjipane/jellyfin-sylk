@@ -1872,7 +1872,7 @@ body .lyricsLine.dynamicLyric:not(.pastLyric, .futureLyric) {
 
 body .lyricsLine.pastLyric,
 body .lyricsLine.futureLyric {
-  opacity: 0.28;
+  opacity: 0.4;
 }
 
 @media (hover: hover) and (pointer: fine) {
