@@ -1715,6 +1715,18 @@ body .iconOsdProgressInner {
   background: var(--sylk-pearl);
 }
 
+/* Playback Info (player stats overlay): a glass card instead of a flat
+   dark box (playerstats.scss) */
+body .playerStats {
+  padding: 0.75em 1em;
+  border: 1px solid var(--sylk-glass-border);
+  border-radius: var(--sylk-radius-m);
+  background-color: var(--sylk-glass-strong);
+  -webkit-backdrop-filter: var(--sylk-blur);
+  backdrop-filter: var(--sylk-blur);
+  box-shadow: var(--sylk-glass-highlight), var(--sylk-shadow);
+}
+
 /* ------------------------------------------------------------------ */
 /* 6b. Book reader OSD (epub, pdf and comics share BookOsd)            */
 /*     The page itself is an epub.js iframe that custom CSS can't      */
