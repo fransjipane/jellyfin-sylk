@@ -786,9 +786,49 @@ body .itemDetailPage .itemBackdrop.lazy-image-fadein-fast::after {
     rgba(11, 11, 13, 0.84);
 }
 
-/* The title is shown large; Jellyfin's absolutely placed logo would cover it */
+/* Jellyfin's absolutely placed logo would cover the title */
 body .itemDetailPage .detailLogo {
   display: none !important;
+}
+
+/* Title logo in place of the h1, which is the logo's owner: the movie or
+   series, or the series name on season and episode pages. The logo div
+   sits outside the grid, so it is anchored to the info cell, which makes
+   room for it; the text stays for screen readers. Albums are left out:
+   their logo is the artist's, their h1 the album title.
+   Without anchor positioning the logo stays hidden (rule above). */
+@supports (anchor-name: --a) {
+  body .itemDetailPage {
+    --sylk-logo-h: clamp(56px, 12vh, 130px);
+  }
+
+  body .itemDetailPage:has(> .detailLogo:not(.hide)):not(:has(.nameContainer > .musicParentName)) .infoWrapper {
+    anchor-name: --sylk-detail-info;
+    padding-top: calc(var(--sylk-logo-h) + 0.75rem) !important; /* beats the padding reset below */
+  }
+
+  body .itemDetailPage:has(> .detailLogo:not(.hide)):not(:has(.nameContainer > .musicParentName)) .nameContainer > h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  body .itemDetailPage:has(> .detailLogo:not(.hide)):not(:has(.nameContainer > .musicParentName)) > .detailLogo {
+    display: block !important;
+    position: absolute;
+    position-anchor: --sylk-detail-info;
+    top: anchor(top);
+    left: anchor(left);
+    right: auto;
+    z-index: 2;
+    width: min(anchor-size(width), 26rem);
+    height: var(--sylk-logo-h);
+    background-position: left bottom;
+    pointer-events: none;
+  }
 }
 
 /* base .noBackdropTransparency paints the content solid */
@@ -900,6 +940,12 @@ body .itemDetailPage .detailImageContainer .cardScalable {
     grid-template-rows: auto auto auto;
     column-gap: 1rem;
     padding: 1rem 5% 0;
+  }
+
+  /* bottom-aligned with the title block, so a taller info (title logo,
+     long titles) leaves no gap between poster and Play */
+  body .itemDetailPage .detailPagePrimaryContainer > .detailImageContainer {
+    align-self: end;
   }
 
   body .itemDetailPage .detailImageContainer .cardBox,
