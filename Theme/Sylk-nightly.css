@@ -1539,6 +1539,51 @@ body :is(.mdl-spinner__layer-1, .mdl-spinner__layer-2, .mdl-spinner__layer-3, .m
 }
 
 /* ------------------------------------------------------------------ */
+/* 5f. Live TV guide                                                   */
+/* ------------------------------------------------------------------ */
+
+body .guide-date-tab-button {
+  border-radius: var(--sylk-radius-s);
+}
+
+body .guide-date-tab-button.emby-tab-button-active,
+body .guide-date-tab-button:focus {
+  background: var(--jf-palette-primary-main);
+  color: var(--jf-palette-primary-contrastText);
+}
+
+body :is(.guideProgramIndicator, .guide-programTextIcon) {
+  border-radius: 999px;
+  padding-inline: 0.5em;
+}
+
+body .newTvProgram {
+  background: var(--sylk-pearl);
+  color: var(--jf-palette-primary-contrastText);
+}
+
+/* Optional category colours (guide settings); Jellyfin's use !important */
+body .programCell-movie {
+  background: rgba(191, 90, 242, 0.26) !important;
+}
+
+body .programCell-sports {
+  background: rgba(94, 92, 230, 0.3) !important;
+}
+
+body .programCell-kids {
+  background: rgba(255, 159, 10, 0.24) !important;
+}
+
+body .programCell-news {
+  background: rgba(48, 209, 88, 0.22) !important;
+}
+
+body .programCell-active {
+  background: var(--sylk-surface) !important;
+}
+
+/* ------------------------------------------------------------------ */
 /* 6. Video player OSD                                                 */
 /* ------------------------------------------------------------------ */
 
