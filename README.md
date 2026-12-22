@@ -1,126 +1,214 @@
-# Sylk
+<img src="Assets/sylk-banner.jpg" alt="Sylk, a dark liquid-glass theme for Jellyfin, on a laptop and a phone">
 
-A frosted-glass theme for Jellyfin Web 12.x: dark surfaces, glass panels and
-pearl-white accents instead of Jellyfin blue.
+<div align="center">
+  <img src="https://img.shields.io/badge/Jellyfin-12.x-f5f5f7?style=flat-square&logo=jellyfin&logoColor=white&labelColor=1c1c1f" alt="Jellyfin 12.x">
+</div>
 
-Sylk is a single CSS file. It needs no plugins and changes nothing on your
-server except the Custom CSS field.
+## 🦋 Sylk
 
-## Requirements
+A dark liquid-glass theme for Jellyfin v12.x.
 
-- Jellyfin Web **12.x** (tested on 12.2)
-- The **Modern** layout with the **Dark** theme
-- A recent browser (see [Browser support](#browser-support))
+Sylk is a single CSS file. It needs no plugins and changes nothing on your server except the Custom CSS field.
 
-Not themed: the TV layout, the Legacy layout, the light theme and the admin
-dashboard (see [Limitations](#limitations)).
+<hr>
 
-## Install
+### 🍿 What you get
 
-Sylk is loaded with an `@import` line in Jellyfin's Custom CSS.
+- **All your media:** movies, shows, music, books and Live TV
+- **The player too:** video controls, now-playing bar, queue and lyrics
+- **Title logos** on detail pages instead of plain text
+- **Desktop, tablet, phone and TV** layouts
+- **Your own logo** in the header, if you want
 
-### For everyone on the server (recommended)
+<hr>
 
-1. Go to **Dashboard → Branding**.
-2. Paste this into **Custom CSS code** and save:
+### 📋 Requirements
 
-   ```css
-   @import url("https://cdn.jsdelivr.net/gh/fransjipane/jellyfin-sylk@main/Theme/Sylk-latest.css");
-   ```
+- Jellyfin Web **12.x**
+- The **Dark** theme, with **Settings → Display → Display mode** on **Auto** or **TV**
+- A recent browser (see [Browser and client support](#-browser-and-client-support))
 
-3. Reload the page (Ctrl+F5 / Cmd+Shift+R).
+<hr>
 
-Only this way are the login, server selection and forgot-password pages
-themed too, because they load before a user is known.
+### 🚀 Install
 
-### Just for yourself
+One line in Jellyfin's Custom CSS loads the theme:
 
-Paste the same line into **Settings → Display → Custom CSS code**. This is
-stored in your browser, so you have to repeat it on every browser and device.
+```css
+@import url("https://cdn.jsdelivr.net/gh/fransjipane/jellyfin-sylk@main/Theme/Sylk-latest.css");
+```
 
-## Versions
+<details>
+  <summary><i>For everyone on the server (recommended)</i></summary>
 
-Every version is its own file in [`Theme/`](Theme/). Switch versions by
-changing the file name at the end of the `@import` URL.
+> 1. Go to **Dashboard → Branding**.
+> 2. Paste the line into **Custom CSS code** and save.
+>
+> This also themes the login, server selection and forgot-password pages.
 
-| File | What it is |
-|---|---|
-| `Sylk-latest.css` | The newest release. Updates automatically. |
-| `Sylk-vX.Y.Z.css` | A fixed release, for example `Sylk-v0.1.0.css`. Never changes. |
-| `Sylk-nightly.css` | Work in progress. Follows `main` and can break. |
+</details>
 
-Releases and their changes are listed under
-[Releases](https://github.com/fransjipane/jellyfin-sylk/releases) and in
-[CHANGELOG.md](CHANGELOG.md). Sylk uses [semantic versioning](https://semver.org/):
-while the version starts with `0.`, any release may change the look.
+<details>
+  <summary><i>Just for yourself</i></summary>
 
-After an update, jsDelivr can serve the old `Sylk-latest.css` for a while. Pin a
-version file if you want to switch right away.
+> 1. Go to **Settings → Display**.
+> 2. Paste the line into **Custom CSS code** and save.
+>
+> Your browser stores this, so repeat it on every browser and device.
 
-## Customise
+</details>
+
+<hr>
+
+### 📸 Previews
+
+<details>
+  <summary>🖥️ <i>Desktop and</i> 📱 <i>phone</i></summary>
+
+| Desktop                                                                                                                             | Phone                                                                                                         |
+| ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| <div align="center"><img src="Previews/desktop-home.jpg" alt="Home on desktop" width="600"><br><strong>Home</strong></div>          | <div align="center"><img src="Previews/phone-home.jpg" alt="Home on a phone" width="200"></div>               |
+| <div align="center"><img src="Previews/desktop-movie.jpg" alt="Movie on desktop" width="600"><br><strong>Movie</strong></div>       | <div align="center"><img src="Previews/phone-movie.jpg" alt="Movie on a phone" width="200"></div>             |
+| <div align="center"><img src="Previews/desktop-series.jpg" alt="Series on desktop" width="600"><br><strong>Series</strong></div>    | <div align="center"><img src="Previews/phone-series.jpg" alt="Series on a phone" width="200"></div>           |
+| <div align="center"><img src="Previews/desktop-season.jpg" alt="Season on desktop" width="600"><br><strong>Season</strong></div>    | <div align="center"><img src="Previews/phone-season.jpg" alt="Season on a phone" width="200"></div>           |
+| <div align="center"><img src="Previews/desktop-album.jpg" alt="Album on desktop" width="600"><br><strong>Album</strong></div>       | <div align="center"><img src="Previews/phone-album.jpg" alt="Album on a phone" width="200"></div>             |
+| <div align="center"><img src="Previews/desktop-library.jpg" alt="Library on desktop" width="600"><br><strong>Library</strong></div> | <div align="center"><img src="Previews/phone-library.jpg" alt="Library on a phone" width="200"></div>         |
+| <div align="center"><img src="Previews/desktop-search.jpg" alt="Search on desktop" width="600"><br><strong>Search</strong></div>    | <div align="center"><img src="Previews/phone-search.jpg" alt="Search on a phone" width="200"></div>           |
+| <div align="center"><img src="Previews/desktop-livetv.jpg" alt="Live TV on desktop" width="600"><br><strong>Live TV</strong></div>  | <div align="center"><img src="Previews/phone-livetv.jpg" alt="Live TV on a phone" width="200"></div>          |
+| <div align="center"><img src="Previews/desktop-player.jpg" alt="Player on desktop" width="600"><br><strong>Player</strong></div>    | <div align="center"><img src="Previews/phone-player-landscape.jpg" alt="Player on a phone" width="200"></div> |
+
+</details>
+
+<details>
+  <summary>📺 <i>TV</i></summary>
+
+| TV                                                                                                              |
+| --------------------------------------------------------------------------------------------------------------- |
+| <div align="center"><img src="Previews/tv-home.jpg" alt="Home on a TV"><br><strong>Home</strong></div>          |
+| <div align="center"><img src="Previews/tv-movie.jpg" alt="Movie on a TV"><br><strong>Movie</strong></div>       |
+| <div align="center"><img src="Previews/tv-series.jpg" alt="Series on a TV"><br><strong>Series</strong></div>    |
+| <div align="center"><img src="Previews/tv-season.jpg" alt="Season on a TV"><br><strong>Season</strong></div>    |
+| <div align="center"><img src="Previews/tv-album.jpg" alt="Album on a TV"><br><strong>Album</strong></div>       |
+| <div align="center"><img src="Previews/tv-library.jpg" alt="Library on a TV"><br><strong>Library</strong></div> |
+| <div align="center"><img src="Previews/tv-search.jpg" alt="Search on a TV"><br><strong>Search</strong></div>    |
+| <div align="center"><img src="Previews/tv-livetv.jpg" alt="Live TV on a TV"><br><strong>Live TV</strong></div>  |
+| <div align="center"><img src="Previews/tv-player.jpg" alt="Player on a TV"><br><strong>Player</strong></div>    |
+
+</details>
+
+<hr>
+
+### 📦 Versions
+
+Every version is its own file in [`Theme/`](Theme/). Switch by changing the file name at the end of the `@import` line.
+
+| File               | What it is                                                     |
+| ------------------ | -------------------------------------------------------------- |
+| `Sylk-latest.css`  | The newest release. Updates automatically.                     |
+| `Sylk-vX.Y.Z.css`  | A fixed release, for example `Sylk-v0.1.0.css`. Never changes. |
+| `Sylk-nightly.css` | Work in progress. Follows `main` and can break.                |
+
+Changes are listed under [Releases](https://github.com/fransjipane/jellyfin-sylk/releases) and in [CHANGELOG.md](CHANGELOG.md).
+
+<hr>
+
+### 🎨 Customise
 
 Add any of these after the `@import` line:
 
 ```css
 :root {
-  --sylk-logo: url("https://example.com/logo.svg"); /* your own logo in the header */
-  --sylk-logo-height: 28px;                          /* default 1.4rem */
-  --sylk-show-server-name: 0;                        /* 1 = show (default), 0 = hide */
+  --sylk-logo: url("https://example.com/logo.svg"); /* your own logo, default: the Jellyfin icon */
+  --sylk-logo-height: 28px; /* default 1.4rem */
+  --sylk-show-server-name: 0; /* 1 = show (default), 0 = hide */
 }
 ```
 
-Without `--sylk-logo`, the Jellyfin icon and server name stay as they are.
+These only work in the desktop header, not on phones, small tablets or TVs.
 
-## Plugins
+<hr>
 
-Sylk styles these plugins when they are installed:
+### 🔌 Plugins
 
-- **Media Bar**: the hero slideshow on the home page
-- **Jellyfin Enhanced**: tags on cards (not tested recently)
+- **Media Bar**: the hero slideshow on the home page is styled
+- **Jellyfin Enhanced**: tags on cards are styled
+- **Home Screen Sections**: works as is
 
-**Home Screen Sections** needs no special styling and works as is.
+<hr>
 
-Plugins change their markup from time to time. If a plugin looks wrong, please
-[open an issue](https://github.com/fransjipane/jellyfin-sylk/issues).
+### 🌐 Browser and client support
 
-## Browser support
+| Browser      | Minimum | Recommended  |
+| ------------ | ------- | ------------ |
+| Chrome, Edge | 105     | 125 or newer |
+| Firefox      | 121     | 147 or newer |
+| Safari       | 16      | 26 or newer  |
 
-Tested in Chromium (Chrome, Edge). Firefox, Safari and the Jellyfin desktop
-and mobile apps are not tested yet.
+Between minimum and recommended everything works, but detail pages show a text title instead of the title logo. Below the minimum, parts of the layout break.
 
-Sylk uses some new CSS. Where a browser does not support it, that part falls
-back to plain Jellyfin; nothing breaks:
+| App                   | Tested version | Works                                                                                 |
+| --------------------- | -------------- | ------------------------------------------------------------------------------------- |
+| Jellyfin Desktop      | 2.1.0-pre2     | Good. Rows have no arrow buttons: scroll with Shift + mouse wheel                     |
+| Jellyfin for iOS      | 1.8.0          | Good                                                                                  |
+| Jellyfin for Android  | 2.7.3          | Good                                                                                  |
+| Jellyfin Media Player | 1.12.0         | Less good: a simpler version of the theme, because the app runs on Chromium 83 (2020) |
 
-| Feature | Without support |
-|---|---|
-| Title logo on detail pages (`anchor-name`) | the plain text title |
-| Glass dropdown menus (`appearance: base-select`) | the browser's own list |
-| Custom header logo (`content: url()` on images) | the Jellyfin logo |
-| Blur on the home hero while scrolling (`animation-timeline`) | a hard edge |
+The TV layout is tested in a browser, not on a real TV yet. TVs from before 2024 often have a browser that is too old.
 
-## Limitations
+Native apps such as Swiftfin and Jellyfin for Android TV do not load Custom CSS.
 
-- **Admin dashboard:** Jellyfin does not load any Custom CSS on the dashboard,
-  the metadata editor or plugin settings pages. They keep Jellyfin's own theme.
-  This is a choice made by Jellyfin, so a broken theme can never lock an admin
-  out of the dashboard.
-- **Album track lists:** the song that is playing cannot be highlighted;
-  Jellyfin gives that row no class to style.
+<hr>
 
-## Troubleshooting
+### 🚧 Limitations
 
-- **Nothing changes:** check that the `@import` line is the first line of the
-  Custom CSS field, then reload with Ctrl+F5.
-- **Something looks broken:** turn Sylk off for yourself with **Settings →
-  Display → Disable server-provided custom CSS code**, and
-  [open an issue](https://github.com/fransjipane/jellyfin-sylk/issues) with a
-  screenshot.
-- **Uninstall:** remove the `@import` line and save.
+- **Not themed:** the light theme and the **(Legacy)** display modes.
+- **Admin dashboard, metadata editor and plugin settings:** Jellyfin loads no Custom CSS here on purpose, so a broken theme can never lock an admin out.
+- **Album track lists:** the song that is playing cannot be highlighted; Jellyfin gives that row no class to style.
 
-## Contributing
+<hr>
+
+### 🩺 Troubleshooting
+
+<details>
+  <summary><i>Nothing changes</i></summary>
+
+> Check that the `@import` line is the first line of the Custom CSS field, then reload with Ctrl+F5.
+
+</details>
+
+<details>
+  <summary><i>An update does not show up</i></summary>
+
+> jsDelivr can serve the old `Sylk-latest.css` for a while. Pin a version file if you want to switch right away.
+
+</details>
+
+<details>
+  <summary><i>Something looks broken</i></summary>
+
+> Turn Sylk off for yourself with **Settings → Display → Disable server-provided custom CSS code**. If that helps, [open an issue](https://github.com/fransjipane/jellyfin-sylk/issues) with a screenshot and the plugins you use.
+
+</details>
+
+<details>
+  <summary><i>Uninstall</i></summary>
+
+> Remove the `@import` line and save.
+
+</details>
+
+<hr>
+
+### 🤝 Contributing
 
 Bug reports, fixes and ideas are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## License
+<hr>
 
-[MIT](LICENSE)
+### 💜 Credits
+
+- The floating navigation is inspired by [BetterUI](https://github.com/tromoSM/better-jellyfin-ui).
+- A few small details, such as the hover animation on cards, are inspired by [ElegantFin](https://github.com/lscambo13/ElegantFin).
+- The Jellyfin icon in the banner comes from [jellyfin-ux](https://github.com/jellyfin/jellyfin-ux), licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Sylk is released under the [MIT license](LICENSE).
