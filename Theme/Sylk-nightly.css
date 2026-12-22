@@ -1364,6 +1364,60 @@ body .itemDetailPage :is(.itemTags, .itemExternalLinks) > a {
   }
 }
 
+/* IMDb, TMDB and TheTVDB as wordmarks; the link text stays for screen readers */
+body .itemDetailPage .itemTags:not(.hide) + .itemExternalLinks {
+  padding-top: 0.4rem;
+}
+
+body .itemDetailPage .itemExternalLinks > a:is([href*="imdb.com"], [href*="themoviedb.org"], [href*="thetvdb.com"]) {
+  padding: 0 0.3rem;
+  background: none;
+  box-shadow: none;
+  font-size: 0;
+  transition: opacity 0.2s var(--sylk-ease);
+}
+
+body .itemDetailPage .itemExternalLinks > a:is([href*="imdb.com"], [href*="themoviedb.org"], [href*="thetvdb.com"])::after {
+  display: inline-block;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+body .itemDetailPage .itemExternalLinks > a[href*="imdb.com"]::after {
+  content: "IMDb";
+  content: "IMDb" / "";
+  padding: 0.25rem 0.4rem;
+  border-radius: 4px;
+  background: #f5c518;
+  color: #000;
+  letter-spacing: -0.02em;
+}
+
+body .itemDetailPage .itemExternalLinks > a[href*="themoviedb.org"]::after {
+  content: "TMDB";
+  content: "TMDB" / "";
+  background: linear-gradient(90deg, #90cea1, #3cbec9 55%, #00b3e5);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: 0.02em;
+}
+
+body .itemDetailPage .itemExternalLinks > a[href*="thetvdb.com"]::after {
+  content: "tvdb";
+  content: "tvdb" / "";
+  color: #6cd491;
+  letter-spacing: -0.03em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body .itemDetailPage .itemExternalLinks > a:is([href*="imdb.com"], [href*="themoviedb.org"], [href*="thetvdb.com"]):hover {
+    background: none;
+    opacity: 0.75;
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /* 5b. Home hero (media bar plugin)                                    */
 /* Depends on the Media Bar plugin; the scroll blur needs scroll()     */
