@@ -2430,9 +2430,11 @@ body .emby-checkbox:checked + span + .multiSelectCheckboxOutline {
   background-color: var(--sylk-pearl);
 }
 
-body .cardBox:has(> .itemSelectionPanel .emby-checkbox:checked) .cardScalable {
+/* Inside the edge overlay: rows clip anything outside the card */
+body .cardBox:not(.visualCardBox):has(> .itemSelectionPanel .emby-checkbox:checked) .cardScalable::after,
+body .cardBox.visualCardBox:has(> .itemSelectionPanel .emby-checkbox:checked)::after {
   outline: 2px solid var(--sylk-pearl);
-  outline-offset: 3px;
+  outline-offset: -2px;
 }
 
 body .cardText {
