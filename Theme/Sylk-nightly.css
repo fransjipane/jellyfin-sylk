@@ -549,8 +549,47 @@ body .itemDetailPage .mainDetailButtons .detailButton-content {
   margin: 0;
 }
 
-/* Row scroll arrows, also the media bar's */
-body .emby-scrollbuttons-button,
+/* Row scroll arrows: one glass pill like the pager next to the library filters */
+body .emby-scrollbuttons {
+  min-width: 0;
+  min-height: 0;
+  margin-top: calc(0.85em - 7px);
+  padding: 2px;
+  gap: 2px;
+  border-radius: 99px;
+  background: var(--sylk-glass);
+  -webkit-backdrop-filter: var(--sylk-blur);
+  backdrop-filter: var(--sylk-blur);
+  box-shadow: var(--sylk-edge);
+}
+
+/* Nothing to scroll: Jellyfin hides the buttons, not the container */
+body .emby-scrollbuttons:not(:has(> .emby-scrollbuttons-button:not(.hide))) {
+  display: none;
+}
+
+/* .padded-right puts the page gutter inside the pill; same value as a margin instead */
+body .emby-scrollbuttons.padded-right {
+  padding-inline-end: 2px;
+  margin-inline-end: max(3.3%, env(safe-area-inset-right));
+}
+
+body .emby-scrollbuttons-button {
+  width: 40px;
+  height: 31px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 99px;
+  background-color: transparent;
+  color: var(--jf-palette-text-primary);
+  transition:
+    background-color 0.2s var(--sylk-ease),
+    opacity 0.2s var(--sylk-ease),
+    transform 0.15s var(--sylk-ease);
+}
+
+/* Media bar arrows */
 body #slides-container .arrow {
   width: 34px;
   height: 34px;
@@ -585,7 +624,10 @@ body .emby-scrollbuttons-button:disabled {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  body .emby-scrollbuttons-button:hover:not(:disabled),
+  body .emby-scrollbuttons-button:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
   body #slides-container .arrow:hover {
     background-color: var(--sylk-pearl);
     color: #111113;
