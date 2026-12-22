@@ -603,7 +603,12 @@ body .emby-scrollbuttons-button {
     transform 0.15s var(--sylk-ease);
 }
 
+/* Jellyfin Desktop: rows get a native scrollbar instead of the arrows; shift + wheel still scrolls */
 @media (hover: hover) and (pointer: none) {
+  body .emby-scroller.scrollX {
+    scrollbar-width: none;
+  }
+
   /* Jellyfin limits its own icon button hover to pointer: fine */
   .paper-icon-button-light:hover:not(:disabled) {
     background-color: rgba(var(--jf-palette-primary-mainChannel) / var(--jf-palette-action-selectedOpacity));
