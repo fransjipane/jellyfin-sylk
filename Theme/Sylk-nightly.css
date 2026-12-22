@@ -2230,6 +2230,24 @@ body .cardBox:not(.visualCardBox) .cardScalable {
   }
 }
 
+/* Liquid glass edge, as on the active nav pill; drawn over the image */
+body .cardBox.visualCardBox {
+  position: relative;
+}
+
+body .cardBox:not(.visualCardBox) .cardScalable::after,
+body .cardBox.visualCardBox::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 2px 2px 2px -2px rgba(255, 255, 255, 0.35),
+    inset -2px -2px 2px -2px rgba(255, 255, 255, 0.7),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
 body .cardText {
   color: var(--jf-palette-text-primary);
 }
