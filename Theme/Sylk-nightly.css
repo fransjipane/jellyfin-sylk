@@ -465,6 +465,42 @@ body .MuiAppBar-root .MuiIconButton-root:hover {
   background-color: rgba(255, 255, 255, 0.1);
 }
 
+/* App bar tools (SyncPlay, cast, search, user) on one glass pill, like the nav */
+body .MuiAppBar-root > .MuiToolbar-root:first-child:has(> .MuiBox-root:last-child .MuiAvatar-root) {
+  z-index: 0;
+}
+
+body .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root:not(:last-child):has(> .MuiIconButton-root) > :first-child {
+  anchor-name: --sylk-tools-start;
+}
+
+body .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root:last-child:has(.MuiAvatar-root) {
+  margin-inline: 4px 3px;
+  anchor-name: --sylk-tools-end;
+}
+
+body .MuiAppBar-root > .MuiToolbar-root:first-child:has(> .MuiBox-root:last-child .MuiAvatar-root)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: anchor(--sylk-tools-start top);
+  bottom: anchor(--sylk-tools-start bottom);
+  left: anchor(--sylk-tools-start left);
+  right: calc(anchor(--sylk-tools-end right) - 3px);
+  border-radius: 99px;
+  background: var(--sylk-glass);
+  -webkit-backdrop-filter: var(--sylk-blur);
+  backdrop-filter: var(--sylk-blur);
+  box-shadow: var(--sylk-edge);
+  pointer-events: none;
+}
+
+@supports not (anchor-name: --a) {
+  body .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root .MuiIconButton-root {
+    background: var(--sylk-glass-strong);
+  }
+}
+
 /* Round icon buttons over imagery (detail page, hero plugin) */
 body .mainDetailButtons .detailButton,
 body .button-container .detail-button,
