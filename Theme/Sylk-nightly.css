@@ -2803,8 +2803,8 @@ body .countIndicator {
     inset 0 0 0 1px rgba(255, 255, 255, 0.08);
   color: var(--sylk-pearl);
   font-weight: 600;
-  line-height: 1;
-  text-box: trim-both cap alphabetic;
+  box-sizing: border-box;
+  padding-bottom: 0.25em; /* digits sit low in the line box; lifts them to the optical centre */
 }
 
 /* ------------------------------------------------------------------ */
