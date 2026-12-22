@@ -1855,6 +1855,77 @@ body .listItemIcon:not(.listItemIcon-transparent) {
   color: var(--jf-palette-text-primary);
 }
 
+/* User settings menu: each section a glass card, icons on discs, a chevron per row */
+body #myPreferencesMenuPage .readOnlyContent {
+  max-width: 40rem;
+}
+
+body #myPreferencesMenuPage .verticalSection {
+  padding: 0.75rem;
+  border-radius: var(--sylk-radius-l);
+  background-color: rgba(30, 30, 34, 0.45);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: var(--sylk-edge);
+}
+
+body #myPreferencesMenuPage .headerUsername {
+  margin: 0.35rem 0.75rem 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+body #myPreferencesMenuPage .listItem-border {
+  display: block;
+  border: 0;
+  border-radius: var(--sylk-radius-s);
+  transition: background-color 0.2s var(--sylk-ease);
+}
+
+/* Jellyfin pins the icon box to 1em with !important, so the disc comes from padding */
+body #myPreferencesMenuPage .listItem-border .listItemIcon {
+  margin: 0 0.85rem 0 0.15rem;
+  padding: 8px;
+  border-radius: 50%;
+  background-color: var(--sylk-surface-2);
+  color: var(--jf-palette-text-primary);
+  font-size: 19px;
+  transition:
+    background-color 0.2s var(--sylk-ease),
+    color 0.2s var(--sylk-ease);
+}
+
+/* The row lights up as a whole, not Jellyfin's square .listItem inside it */
+body #myPreferencesMenuPage .listItem-border .listItem {
+  background: none;
+}
+
+body #myPreferencesMenuPage .listItem-border .listItemBodyText {
+  color: var(--jf-palette-text-primary);
+  font-weight: 500;
+}
+
+body #myPreferencesMenuPage .listItem-border .listItem::after {
+  content: "chevron_right";
+  content: "chevron_right" / "";
+  font-family: "Material Icons";
+  font-size: 22px;
+  font-feature-settings: "liga";
+  color: var(--jf-palette-text-secondary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body #myPreferencesMenuPage .listItem-border:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+  }
+
+  body #myPreferencesMenuPage .listItem-border:hover .listItemIcon {
+    background-color: var(--sylk-pearl);
+    color: #111113;
+  }
+}
+
 /* Subtitle appearance preview */
 body .subtitleappearance-preview {
   overflow: hidden;
