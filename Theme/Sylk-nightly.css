@@ -698,6 +698,10 @@ body .MuiAppBar-root > .MuiToolbar-root:nth-child(2) .MuiButtonGroup-text > .Mui
   border-radius: 99px;
 }
 
+body .MuiAppBar-root > .MuiToolbar-root:nth-child(2) .MuiBadge-dot {
+  background: var(--sylk-pearl);
+}
+
 /* List page toolbar (genre, tag, studio) */
 body .itemsViewSettingsContainer .button-flat {
   border-radius: 99px;
