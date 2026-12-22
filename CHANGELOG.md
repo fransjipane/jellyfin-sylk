@@ -6,6 +6,8 @@ All notable changes to Sylk are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-22
+
 First public version, for Jellyfin Web 12.x (Modern and TV layout, dark).
 
 ### Added

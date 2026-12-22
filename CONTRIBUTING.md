@@ -92,7 +92,7 @@ docs: explain the custom logo variables
 1. Update [CHANGELOG.md](CHANGELOG.md): move the items under *Unreleased* to
    a new version heading.
 2. Copy `Theme/Sylk-nightly.css` to `Theme/Sylk-vX.Y.Z.css` and to
-   `Theme/Sylk-latest.css`.
+   `Theme/Sylk-latest.css`, and change the *Nightly build* line at the top.
 3. Commit as `chore(release): vX.Y.Z`, tag `vX.Y.Z` and push the tag.
 4. Create the GitHub release: `gh release create vX.Y.Z --notes-file <notes>`.
 5. Clear the jsDelivr cache for the latest file:
