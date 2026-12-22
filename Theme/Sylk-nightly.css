@@ -1319,6 +1319,7 @@ body .itemDetailPage .tagline::after {
 }
 
 body .itemDetailPage .overview {
+  margin-bottom: 0.5em;
   max-width: 75ch;
   font-size: 1.02em;
   line-height: 1.6;
@@ -1335,7 +1336,7 @@ body .itemDetailPage .overview-controls {
 }
 
 body .itemDetailPage .overview-expand {
-  margin: 0.25em 0 0;
+  margin: 0;
   padding: 0.4em 1em;
   border-radius: 99px;
   background: rgba(255, 255, 255, 0.08);
@@ -1463,6 +1464,7 @@ body .itemDetailPage .selectSubtitlesContainer .selectLabel::before {
 
 /* Tags: a quiet dotted list after a label; "Tags:" and the commas are text nodes */
 body .itemDetailPage .itemTags {
+  margin: 1rem 0 0.7rem !important; /* the inline em margin is 0 at font-size 0 */
   max-width: 40rem;
   font-size: 0 !important; /* overrides an inline font-size: 92% */
   line-height: 1.7;
