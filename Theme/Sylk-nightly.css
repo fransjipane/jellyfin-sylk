@@ -2375,6 +2375,66 @@ body .card:not(.detailImageContainer .card):has(:focus-visible) .cardBox.visualC
     inset 0 0 0 1px rgba(255, 255, 255, 0.14);
 }
 
+/* Multi-select: a glass bar, a round glass check on the poster, a pearl ring when selected */
+body .selectionCommandsPanel {
+  padding-bottom: 0.75em;
+  border-bottom: 1px solid var(--sylk-glass-border);
+  background: var(--sylk-glass-strong);
+  -webkit-backdrop-filter: var(--sylk-blur);
+  backdrop-filter: var(--sylk-blur);
+  color: var(--jf-palette-text-primary) !important;
+}
+
+body .selectionCommandsPanel .itemSelectionCount {
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+body .selectionCommandsPanel .paper-icon-button-light:not(:disabled) {
+  color: var(--jf-palette-text-primary);
+}
+
+body .selectionCommandsPanel .paper-icon-button-light:not(:disabled):focus {
+  background-color: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body .selectionCommandsPanel .paper-icon-button-light:not(:disabled):hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+body .itemSelectionPanel {
+  border: 0;
+  background: none;
+}
+
+body .multiSelectCheckboxOutline {
+  top: 0.5em !important; /* Jellyfin pins it square in the corner with !important */
+  left: 0.5em;
+  width: 1.75em;
+  height: 1.75em;
+  border: 0;
+  border-radius: 50% !important;
+  background-color: var(--sylk-glass);
+  -webkit-backdrop-filter: var(--sylk-blur);
+  backdrop-filter: var(--sylk-blur);
+  box-shadow: var(--sylk-edge), 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+body .multiSelectCheckboxOutline .checkboxIcon {
+  font-size: 1.25em;
+}
+
+body .emby-checkbox:checked + span + .multiSelectCheckboxOutline {
+  background-color: var(--sylk-pearl);
+}
+
+body .cardBox:has(> .itemSelectionPanel .emby-checkbox:checked) .cardScalable {
+  outline: 2px solid var(--sylk-pearl);
+  outline-offset: 3px;
+}
+
 body .cardText {
   color: var(--jf-palette-text-primary);
 }
