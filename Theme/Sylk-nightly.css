@@ -1,5 +1,5 @@
 /*
- * Sylk — frosted-glass theme for Jellyfin Web 12.x (Modern layout, dark)
+ * Sylk — frosted-glass theme for Jellyfin Web 12.x (Modern and TV layout, dark)
  * Nightly build: follows main and may change at any time.
  * Install and versions: https://github.com/fransjipane/jellyfin-sylk#readme
  * Tokens override :root[data-theme] so they win over the built-in themes;
@@ -1791,7 +1791,6 @@ body #slides-container.layout-marquee .spec-line > :not(.spec-genre) {
 /*         --sylk-show-server-name: 0;   (1 = show, default)           */
 /*       }                                                             */
 /*     Unset, the Jellyfin icon and server name stay as they are.      */
-/*     Uses content: url() on the <img>: Chromium and Safari.          */
 /* ------------------------------------------------------------------ */
 
 body .MuiAppBar-root .MuiStack-root > a[href="#/"] {
@@ -3487,4 +3486,105 @@ body .countIndicator {
       transform: none;
     }
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* 9. TV layout                                                        */
+/* ------------------------------------------------------------------ */
+
+/* Something always has focus on a TV: pearl instead of blue */
+:root.layout-tv {
+  --sylk-blue: var(--sylk-pearl);
+}
+
+.layout-tv body :focus-visible:not(input, textarea, select) {
+  outline-width: 3px !important;
+  outline-offset: 3px;
+}
+
+.layout-tv body :is(.emby-input, .emby-textarea, .emby-select-withcolor):focus {
+  box-shadow: 0 0 0 2px var(--sylk-pearl);
+}
+
+/* Jellyfin scales focused controls up to 1.3, over their neighbours */
+.layout-tv body :is(.emby-button, .paper-icon-button-light, .listItem-focusscale, .emby-select-focusscale):focus {
+  transform: none;
+}
+
+.layout-tv body :is(.paper-icon-button-light, .alphaPickerButton):focus {
+  background-color: var(--sylk-pearl);
+  color: #111113;
+}
+
+/* The tab is as tall as the header; the clip makes it a pill */
+.layout-tv body .emby-tab-button:focus {
+  clip-path: inset(22% 0 round 99px);
+  background: var(--sylk-pearl) !important;
+  color: #111113;
+  transform: none !important;
+}
+
+/* Already filled with pearl; a ring would be clipped or cover the next one */
+.layout-tv body :is(.skinHeader, .alphaPicker) :focus,
+.layout-tv body :is(.actionSheetMenuItem, .programCell, .button-link, .sectionTitleTextButton, .emby-collapsible-button):focus {
+  outline: none !important;
+}
+
+.layout-tv body .actionSheetMenuItem:focus {
+  border-radius: var(--sylk-radius-s);
+}
+
+.layout-tv body :is(.button-link, .sectionTitleTextButton, .emby-collapsible-button):focus {
+  border-radius: 4px;
+  box-shadow: 0 0 0 4px var(--sylk-pearl);
+}
+
+.layout-tv body .button-link:focus {
+  color: #111113 !important;
+}
+
+.layout-tv body .filterDialog {
+  border-radius: var(--sylk-radius-l) !important;
+}
+
+.layout-tv body :is(.emby-collapsible-button, .sectionTitleTextButton):focus :is(h2, h3),
+.layout-tv body #myPreferencesMenuPage .listItem-border:focus .listItemBodyText,
+.layout-tv body #myPreferencesMenuPage .listItem-border:focus .listItem::after {
+  color: #111113;
+}
+
+/* Rows in a panel: the ring stays inside it */
+.layout-tv body :is(.listItem:not(.listItem-largeImage), .guide-channelHeaderCell):focus {
+  outline-offset: -3px;
+}
+
+/* No fill: many channel logos are white */
+.layout-tv body .guide-channelHeaderCell:focus {
+  background: var(--sylk-surface-2) !important;
+  color: var(--jf-palette-text-primary) !important;
+}
+
+/* Cards: the ring goes around the artwork (Jellyfin: outline none !important) */
+.layout-tv body .card:focus {
+  outline: none !important;
+}
+
+.layout-tv body .card:focus > .cardBox {
+  transform: scale(1.04);
+}
+
+.layout-tv body .card:focus .cardBox:not(.visualCardBox) .cardScalable,
+.layout-tv body .card:focus .cardBox.visualCardBox {
+  outline: 3px solid var(--sylk-pearl) !important;
+  outline-offset: 3px;
+}
+
+/* Episodes: the whole card is one button, without .listItem-content inside */
+.layout-tv body .itemDetailPage .vertical-list:has(> .listItem-largeImage) {
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+}
+
+.layout-tv body .itemDetailPage .listItem-largeImage {
+  flex-direction: column;
+  align-items: stretch;
 }

@@ -6,7 +6,7 @@ All notable changes to Sylk are listed here. The format follows
 
 ## [Unreleased]
 
-First public version, for Jellyfin Web 12.x (Modern layout, dark).
+First public version, for Jellyfin Web 12.x (Modern and TV layout, dark).
 
 ### Added
 
@@ -21,4 +21,4 @@ First public version, for Jellyfin Web 12.x (Modern layout, dark).
   (login, server selection, forgot password).
 - Optional custom header logo: `--sylk-logo`, `--sylk-logo-height` and
   `--sylk-show-server-name`.
-- Layouts for phones and tablets.
+- Layouts for phones, tablets and TVs.

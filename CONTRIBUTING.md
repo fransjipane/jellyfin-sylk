@@ -46,7 +46,7 @@ import on an `https://` page.
 ### How the file is organised
 
 The file is split into numbered sections (tokens, base, glass layers, controls,
-pages, player, cards, fallbacks). Put a new rule in the section it belongs to.
+pages, player, cards, fallbacks, TV layout). Put a new rule in the section it belongs to.
 
 - **Colours and sizes come from the tokens** in section 1 (`--sylk-*`), and
   Jellyfin's own `--jf-palette-*` variables are set from them. Reuse a token
@@ -59,17 +59,19 @@ pages, player, cards, fallbacks). Put a new rule in the section it belongs to.
 - **Comments explain why, not what.** Section labels, plugin dependencies and
   Jellyfin quirks are worth a comment; restating the selector is not.
 - **Respond to width, not to Jellyfin's `layout-*` classes.** Use media
-  queries so the theme works the same in every layout setting.
+  queries so the theme works the same in every layout setting. Only the TV
+  layout has its own rules (section 9).
 - **New CSS needs a fallback.** If you use a feature that not every browser
   supports, make sure the page still works without it (see section 8).
 
 ### Before you open a pull request
 
 - Check your change on a desktop width and on a phone width (your browser's
-  device mode is fine).
+  device mode is fine). For the TV layout, set **Settings → Display → Display
+  mode** to **TV**.
 - Check hover, keyboard focus and the open state of what you changed: no
   Jellyfin blue (`#00a4dc`) should be left. The blue keyboard focus ring is
-  intended.
+  intended; on TV it is pearl.
 - Add before and after screenshots to the pull request.
 - If your change touches a plugin (Media Bar, Jellyfin Enhanced), say which
   plugin version you tested with.
