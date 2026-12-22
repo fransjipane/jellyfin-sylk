@@ -1559,6 +1559,12 @@ body #quickConnectPreferencesPage form {
   margin-inline: auto;
 }
 
+/* Logo screensaver: Jellyfin puts it under the app bar (1000 < 1100) */
+body .logoScreenSaver {
+  z-index: 1150;
+  background: var(--sylk-bg);
+}
+
 /* Loading spinner */
 body :is(.mdl-spinner__layer-1, .mdl-spinner__layer-2, .mdl-spinner__layer-3, .mdl-spinner__layer-4) {
   border-color: var(--sylk-pearl);
