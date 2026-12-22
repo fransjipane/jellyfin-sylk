@@ -328,7 +328,7 @@ body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :last-child
 }
 
 /* One surface behind all links, so the blur has no seams */
-body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :first-child,
+body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :first-child::before,
 body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child:has(> :nth-child(2))::before {
   background: var(--sylk-glass);
   -webkit-backdrop-filter: var(--sylk-blur);
@@ -350,6 +350,15 @@ body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child:has(> :nth-ch
   pointer-events: none;
 }
 
+body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :first-child::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 99px;
+  pointer-events: none;
+}
+
 @supports not (anchor-name: --a) {
   body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :not(:first-child) {
     border-radius: 0;
@@ -365,7 +374,7 @@ body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child:has(> :nth-ch
   }
 }
 
-body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :not(:first-child)::after {
+body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > *::after {
   content: "";
   position: absolute;
   inset: 3px;
@@ -380,31 +389,14 @@ body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :not(:first
     background-color 0.2s var(--sylk-ease);
 }
 
-body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :not(:first-child):hover {
+body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :hover {
   background-color: transparent;
 }
 
-body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :not(:first-child):hover::after {
+body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :hover::after {
   opacity: 1;
   transform: scale(1);
   background: rgba(255, 255, 255, 0.07);
-}
-
-body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :first-child:hover {
-  background: rgba(60, 60, 66, 0.6);
-}
-
-/* Press: dips in, springs back */
-body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :first-child {
-  transition:
-    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
-    background-color 0.2s var(--sylk-ease);
-}
-
-body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :first-child:active {
-  transform: scale(0.94);
-  transition-duration: 0.1s;
-  transition-timing-function: ease-out;
 }
 
 body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > .MuiButton-textPrimary:not(:first-child)::after {
@@ -416,6 +408,25 @@ body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > .MuiButton-
     inset -2px -2px 2px -2px rgba(255, 255, 255, 0.7),
     0 4px 14px rgba(0, 0, 0, 0.25);
   animation: sylk-nav-select 0.5s var(--sylk-ease);
+}
+
+/* Server name press: the liquid pill appears pressed in, then springs back on release (a transition, so it always finishes) */
+body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :first-child::after {
+  transition:
+    opacity 0.2s var(--sylk-ease),
+    transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.5s var(--sylk-ease),
+    box-shadow 0.5s var(--sylk-ease);
+}
+
+body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :first-child:active::after {
+  opacity: 1;
+  transform: scale(0.92);
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 2px 2px 2px -2px rgba(255, 255, 255, 0.35),
+    inset -2px -2px 2px -2px rgba(255, 255, 255, 0.7);
+  transition-duration: 0.1s;
 }
 
 @keyframes sylk-nav-select {
