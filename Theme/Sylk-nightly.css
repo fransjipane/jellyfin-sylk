@@ -2284,10 +2284,12 @@ body .cardBox.visualCardBox::after {
     inset -2px -2px 2px -2px rgba(255, 255, 255, 0.7),
     inset 0 0 0 1px rgba(255, 255, 255, 0.06);
   background: linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, 0.06) 46%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0.06) 54%, transparent 60%) 100% 0 / 300% 100% no-repeat;
-  transition: box-shadow 0.35s var(--sylk-ease);
+  transition:
+    box-shadow 0.35s var(--sylk-ease),
+    background-position 1.2s cubic-bezier(0.45, 0, 0.25, 1);
 }
 
-/* Hover and focus: brighter rim and one slow sweep of light (no transition back) */
+/* Hover and focus: brighter rim and a slow sweep of light */
 @media (hover: hover) and (pointer: fine) {
   body .card:hover .cardBox:not(.visualCardBox) .cardScalable::after,
   body .card:hover .cardBox.visualCardBox::after {
@@ -2298,7 +2300,7 @@ body .cardBox.visualCardBox::after {
       inset 0 0 0 1px rgba(255, 255, 255, 0.14);
     transition:
       box-shadow 0.35s var(--sylk-ease),
-      background-position 1.6s cubic-bezier(0.45, 0, 0.25, 1);
+      background-position 1.2s cubic-bezier(0.45, 0, 0.25, 1);
   }
 }
 
@@ -2311,7 +2313,7 @@ body .card:has(:focus-visible) .cardBox.visualCardBox::after {
     inset 0 0 0 1px rgba(255, 255, 255, 0.14);
   transition:
     box-shadow 0.35s var(--sylk-ease),
-    background-position 1.6s cubic-bezier(0.45, 0, 0.25, 1);
+    background-position 1.2s cubic-bezier(0.45, 0, 0.25, 1);
 }
 
 body .cardText {
