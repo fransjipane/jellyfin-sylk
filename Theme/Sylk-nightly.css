@@ -1988,6 +1988,61 @@ body .videoOsdBottom .paper-icon-button-light {
   border-radius: 99px;
 }
 
+/* Seek preview (trickplay or chapter frame) and plain time bubbles */
+body .sliderBubble {
+  overflow: hidden;
+  border-radius: var(--sylk-radius-m);
+  background-color: var(--sylk-glass-strong);
+  -webkit-backdrop-filter: var(--sylk-blur);
+  backdrop-filter: var(--sylk-blur);
+  box-shadow: var(--sylk-shadow);
+  color: var(--jf-palette-text-primary);
+}
+
+body .sliderBubble:has(> .sliderBubbleText) {
+  border-radius: 99px;
+}
+
+/* The frame covers an inset shadow, so the edge is drawn on top */
+body .sliderBubble::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: var(--sylk-edge);
+}
+
+body .sliderBubbleText {
+  padding: 0.4em 0.85em;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+body .chapterThumbContainer {
+  box-shadow: none;
+}
+
+body .chapterThumbTextContainer {
+  padding: 1.5em 0.75em 0.5em;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+body .chapterThumbText {
+  padding: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+body .chapterThumbText-dim {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.75);
+}
+
 /* Sliders */
 body .mdl-slider {
   color: var(--sylk-pearl);
