@@ -531,7 +531,8 @@ body .button-container .favorite-button {
     transform 0.2s var(--sylk-ease);
 }
 
-@media (hover: hover) and (pointer: fine) {
+/* pointer: none is a mouse in Jellyfin Desktop (Qt 6) */
+@media (hover: hover) and (pointer: fine), (hover: hover) and (pointer: none) {
   body .mainDetailButtons .detailButton:hover,
   body .button-container .detail-button:hover,
   body .button-container .favorite-button:hover {
@@ -602,6 +603,14 @@ body .emby-scrollbuttons-button {
     transform 0.15s var(--sylk-ease);
 }
 
+@media (hover: hover) and (pointer: none) {
+  /* Jellyfin limits its own icon button hover to pointer: fine */
+  .paper-icon-button-light:hover:not(:disabled) {
+    background-color: rgba(var(--jf-palette-primary-mainChannel) / var(--jf-palette-action-selectedOpacity));
+    color: var(--jf-palette-primary-main);
+  }
+}
+
 /* Media bar arrows */
 body #slides-container .arrow {
   width: 34px;
@@ -636,7 +645,7 @@ body .emby-scrollbuttons-button:disabled {
   opacity: 0.35;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine), (hover: hover) and (pointer: none) {
   body .emby-scrollbuttons-button:hover:not(:disabled) {
     background-color: rgba(255, 255, 255, 0.1);
   }
@@ -661,7 +670,7 @@ body .sectionTitleContainer .raised.more {
   transition: background-color 0.2s var(--sylk-ease), color 0.2s var(--sylk-ease);
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine), (hover: hover) and (pointer: none) {
   body .sectionTitleContainer .raised.more:hover {
     background: var(--sylk-pearl);
     color: #111113;
@@ -841,7 +850,7 @@ body .itemsViewSettingsContainer .button-flat {
   transition: background-color 0.2s var(--sylk-ease);
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine), (hover: hover) and (pointer: none) {
   body .itemsViewSettingsContainer .button-flat:hover {
     background-color: var(--jf-palette-Button-inheritContainedBg);
   }
@@ -1322,7 +1331,7 @@ body .itemDetailPage .mainDetailButtons .btnPlay::after {
   transform: translateY(-0.1em);
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine), (hover: hover) and (pointer: none) {
   body .itemDetailPage .mainDetailButtons .btnPlay:hover,
   body .button-container .play-button:hover {
     background-color: #fff;
@@ -1434,7 +1443,7 @@ body .itemDetailPage .overview-expand {
   font-weight: 600;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine), (hover: hover) and (pointer: none) {
   body .itemDetailPage .overview-expand:hover {
     background: var(--sylk-pearl);
     color: #111113;
@@ -1586,7 +1595,7 @@ body .itemDetailPage .itemTags > a:not(:last-child)::after {
   color: var(--jf-palette-text-disabled);
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine), (hover: hover) and (pointer: none) {
   body .itemDetailPage .itemTags > a:hover {
     color: var(--jf-palette-text-primary);
   }
@@ -1615,7 +1624,7 @@ body .itemDetailPage .itemExternalLinks > a {
   transition: background-color 0.2s var(--sylk-ease), color 0.2s var(--sylk-ease);
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine), (hover: hover) and (pointer: none) {
   body .itemDetailPage .itemExternalLinks > a:hover {
     background: var(--sylk-pearl);
     color: #111113;
@@ -1665,7 +1674,7 @@ body .itemDetailPage .itemExternalLinks > a[href*="thetvdb.com"]::after {
   letter-spacing: -0.03em;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine), (hover: hover) and (pointer: none) {
   body .itemDetailPage .itemExternalLinks > a:is([href*="imdb.com"], [href*="themoviedb.org"], [href*="thetvdb.com"]):hover {
     background: none;
     opacity: 0.75;
@@ -1970,7 +1979,7 @@ body #myPreferencesMenuPage .listItem-border .listItem::after {
   color: var(--jf-palette-text-secondary);
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine), (hover: hover) and (pointer: none) {
   body #myPreferencesMenuPage .listItem-border:hover {
     background-color: rgba(255, 255, 255, 0.06);
   }
@@ -2241,7 +2250,7 @@ body .skip-button-container button {
   box-shadow: var(--sylk-edge), var(--sylk-shadow);
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine), (hover: hover) and (pointer: none) {
   body .skip-button-container button:hover {
     background-color: var(--sylk-pearl);
     color: #111113;
@@ -2362,7 +2371,7 @@ body .nowPlayingBarPositionContainer {
   right: var(--sylk-radius-l);
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine), (hover: hover) and (pointer: none) {
   body .nowPlayingBarPositionSlider::-webkit-slider-thumb {
     transform: scale(0);
   }
@@ -2426,7 +2435,7 @@ body .lyricsLine.futureLyric {
   opacity: 0.4;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine), (hover: hover) and (pointer: none) {
   body .lyricsLine.pastLyric:hover,
   body .lyricsLine.futureLyric:hover {
     opacity: 0.6;
@@ -2568,7 +2577,7 @@ body .cardBox.visualCardBox::after {
 }
 
 /* Hover and focus (not the detail poster): the image zooms, the rim brightens, light sweeps across */
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine), (hover: hover) and (pointer: none) {
   body .card:not(.detailImageContainer .card):hover .cardScalable .cardImageContainer {
     transform: scale(1.03);
   }
@@ -2615,7 +2624,7 @@ body .selectionCommandsPanel .paper-icon-button-light:not(:disabled):focus {
   background-color: transparent;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine), (hover: hover) and (pointer: none) {
   body .selectionCommandsPanel .paper-icon-button-light:not(:disabled):hover {
     background-color: rgba(255, 255, 255, 0.1);
   }
@@ -2713,7 +2722,7 @@ body .itemDetailPage .listItem-largeImage::after {
   box-shadow: var(--sylk-edge);
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine), (hover: hover) and (pointer: none) {
   body .itemDetailPage .listItem-largeImage:hover {
     background-color: rgba(44, 44, 50, 0.7);
     transform: translateY(-3px);
@@ -2836,7 +2845,7 @@ body .itemDetailPage .listItem-largeImage .listItemButton .material-icons {
   line-height: 1;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine), (hover: hover) and (pointer: none) {
   body .itemDetailPage .listItem-largeImage .listItemButton:hover {
     background-color: var(--sylk-pearl);
     color: #111113;
@@ -2881,7 +2890,7 @@ body :is(:is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listIte
   background-color: rgba(255, 255, 255, 0.1);
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine), (hover: hover) and (pointer: none) {
   body :is(:is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listItem-largeImage)), .nowPlayingPlaylist) > .listItem, .vertical-list > .MuiBox-root > .listItem):hover {
     background-color: rgba(255, 255, 255, 0.07);
   }
@@ -2942,7 +2951,7 @@ body :is(:is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listIte
   color: #ff375f;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine), (hover: hover) and (pointer: none) {
   body :is(:is(.itemDetailPage .vertical-list:has(> .listItem):not(:has(> .listItem-largeImage)), .nowPlayingPlaylist) > .listItem, .vertical-list > .MuiBox-root > .listItem) .listItemButton:not(.MuiIconButton-colorError):hover {
     color: var(--jf-palette-text-primary);
   }
@@ -3017,7 +3026,7 @@ body .cardOverlayButton-br .cardOverlayButton svg {
   font-size: 18px;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine), (hover: hover) and (pointer: none) {
   body .cardOverlayButton-br .cardOverlayButton:hover {
     background-color: var(--sylk-pearl);
     color: #111113;
