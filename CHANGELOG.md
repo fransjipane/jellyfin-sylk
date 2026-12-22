@@ -6,6 +6,17 @@ All notable changes to Sylk are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Soft loading animations: posters come in one by one, detail pages build up
+  from top to bottom, and other pages and the home hero fade in. They are off
+  when your device asks for reduced motion.
+
+### Changed
+
+- Images fade in more gently, and the loading spinner only shows when loading
+  takes a while.
+
 ## [1.0.0] - 2026-12-22
 
 First public version, for Jellyfin Web 12.x (Modern and TV layout, dark).

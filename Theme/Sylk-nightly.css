@@ -1875,24 +1875,6 @@ body .searchFieldsInner:focus-within .searchfields-icon {
   transform: scale(1.08);
 }
 
-/* Results animation (staggered where sibling-index() exists) */
-body .searchResults > .verticalSection,
-body .searchSuggestions {
-  animation: sylk-rise 0.4s var(--sylk-ease) both;
-}
-
-body .searchResults .card {
-  animation: sylk-rise 0.4s var(--sylk-ease) both;
-  animation-delay: calc(min(sibling-index(), 12) * 30ms);
-}
-
-@keyframes sylk-rise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-}
-
 /* ------------------------------------------------------------------ */
 /* 5e. Settings pages                                                  */
 /* ------------------------------------------------------------------ */
@@ -2151,6 +2133,149 @@ body .cardFooterLogo {
   inset: 0.6em auto 0.6em 0.4em;
   width: 3.2em;
   background-size: contain;
+}
+
+/* ------------------------------------------------------------------ */
+/* 5g. Page and loading animations                                     */
+/* ------------------------------------------------------------------ */
+
+/* Opacity only: a transform would move fixed children along */
+body .MuiAppBar-root .MuiToolbar-root:not(:first-child),
+body .libraryPage:not(.itemDetailPage) > *,
+body .standalonePage > * {
+  animation: sylk-appear 0.35s ease-out backwards;
+}
+
+/* Jellyfin hides the controls after an opacity transition, which an animation would block */
+body #videoOsdPage > * {
+  animation: none;
+}
+
+body #slides-container {
+  animation: sylk-appear 0.6s ease-out backwards;
+}
+
+body .lazy-image-fadein-fast {
+  animation-duration: 0.4s;
+}
+
+/* The spinner only shows up when loading takes a while */
+body .mdlSpinnerActive {
+  animation:
+    mdl-spinner__container-rotate 1568ms linear infinite,
+    sylk-appear 0.3s 0.4s backwards;
+}
+
+/* Cards rise one by one; each row starts a little later than the one above */
+body .card {
+  animation: sylk-rise 0.45s var(--sylk-ease) backwards;
+  animation-delay: calc(
+    var(--sylk-row, 0) * 90ms + (var(--sylk-nth, 0) + var(--sylk-nth-4, 0)) *
+      var(--sylk-step, var(--sylk-stagger, 45ms))
+  );
+}
+
+/* Home refreshes its rows while you watch: after the first load, new cards are there at once */
+body #indexPage .itemsContainer {
+  animation: sylk-loaded 1ms 3s forwards;
+}
+
+/* Grids show many cards at once: smaller steps */
+body .vertical-wrap {
+  --sylk-step: calc(var(--sylk-stagger, 45ms) / 2);
+}
+
+/* Place in the row, 0 to 15 (sibling-index() is missing in Jellyfin Desktop) */
+body .card:nth-child(4n + 2) {
+  --sylk-nth: 1;
+}
+
+body .card:nth-child(4n + 3) {
+  --sylk-nth: 2;
+}
+
+body .card:nth-child(4n + 4) {
+  --sylk-nth: 3;
+}
+
+body .card:nth-child(n + 5) {
+  --sylk-nth-4: 4;
+}
+
+body .card:nth-child(n + 9) {
+  --sylk-nth-4: 8;
+}
+
+body .card:nth-child(n + 13) {
+  --sylk-nth-4: 12;
+}
+
+body .verticalSection:nth-child(2) {
+  --sylk-row: 1;
+}
+
+body .verticalSection:nth-child(3) {
+  --sylk-row: 2;
+}
+
+body .verticalSection:nth-child(n + 4) {
+  --sylk-row: 3;
+}
+
+body .verticalSection > .sectionTitleContainer,
+body .verticalSection > .emby-scrollbuttons,
+body .itemDetailPage .verticalSection > .sectionTitle {
+  animation: sylk-rise 0.45s var(--sylk-ease) calc(var(--sylk-row, 0) * 90ms) backwards;
+}
+
+/* Detail page: from top to bottom; glass panels animate themselves, or their blur drops out */
+body .itemDetailPage .nameContainer > *,
+body .itemDetailPage .itemMiscInfo,
+body .itemDetailPage .mainDetailButtons > *,
+body .itemDetailPage .detailSectionContent > *,
+body .itemDetailPage .detailSection > .trackSelections,
+body .itemDetailPage .detailSection > .itemDetailsGroup,
+body .itemDetailPage .vertical-list {
+  animation: sylk-rise 0.45s var(--sylk-ease) backwards;
+}
+
+body .itemDetailPage .itemMiscInfo {
+  animation-delay: 45ms;
+}
+
+body .itemDetailPage .mainDetailButtons > * {
+  animation-delay: 90ms;
+}
+
+body .itemDetailPage .detailSectionContent > * {
+  animation-delay: 135ms;
+}
+
+body .itemDetailPage .detailSection > .trackSelections,
+body .itemDetailPage .detailSection > .itemDetailsGroup {
+  animation-delay: 180ms;
+}
+
+@keyframes sylk-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sylk-rise {
+  from {
+    opacity: var(--sylk-from, 0);
+    transform: translateY(var(--sylk-shift, 10px));
+  }
+}
+
+/* Safari ignores the variables without a `from` */
+@keyframes sylk-loaded {
+  from,
+  to {
+    --sylk-from: 1;
+    --sylk-shift: 0px;
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -3212,6 +3337,7 @@ body .countIndicator {
   body *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
   }
 
   body .card:not(.detailImageContainer .card):hover .cardScalable .cardImageContainer {
