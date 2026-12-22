@@ -3084,12 +3084,25 @@ body .chapterCard .innerCardFooter .cardText:last-child:not(:first-child) {
   text-shadow: none;
 }
 
-/* Count and played indicators */
+/* Count and played indicators, the size of the card overlay buttons */
+body .countIndicator,
+body .playedIndicator {
+  width: 32px;
+  height: 32px;
+}
+
 body .playedIndicator {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
 
+/* An svg with width: auto from Jellyfin, so it would fill the disc */
+body .playedIndicator .indicatorIcon {
+  width: 18px;
+  height: 18px;
+}
+
 body .countIndicator {
+  font-size: 14px;
   background: var(--sylk-glass);
   -webkit-backdrop-filter: var(--sylk-blur);
   backdrop-filter: var(--sylk-blur);
