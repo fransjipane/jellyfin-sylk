@@ -2265,11 +2265,6 @@ body .cardBox:not(.visualCardBox) .cardScalable {
   body .card:hover .cardBox:not(.visualCardBox) .cardScalable {
     transform: translateY(-3px);
   }
-
-  /* Rows clip anything that rises above them */
-  body .emby-scroller .card:hover .cardBox .cardScalable {
-    transform: none;
-  }
 }
 
 /* Liquid glass edge, as on the active nav pill; drawn over the image */
@@ -2292,7 +2287,7 @@ body .cardBox.visualCardBox::after {
   transition: box-shadow 0.35s var(--sylk-ease);
 }
 
-/* Hover and focus: brighter rim and one slow sweep of light; the delay skips cards the pointer only crosses */
+/* Hover and focus: brighter rim and one slow sweep of light (no transition back) */
 @media (hover: hover) and (pointer: fine) {
   body .card:hover .cardBox:not(.visualCardBox) .cardScalable::after,
   body .card:hover .cardBox.visualCardBox::after {
@@ -2303,7 +2298,7 @@ body .cardBox.visualCardBox::after {
       inset 0 0 0 1px rgba(255, 255, 255, 0.14);
     transition:
       box-shadow 0.35s var(--sylk-ease),
-      background-position 1.6s cubic-bezier(0.45, 0, 0.25, 1) 0.15s;
+      background-position 1.6s cubic-bezier(0.45, 0, 0.25, 1);
   }
 }
 
