@@ -2294,14 +2294,10 @@ body .cardScalable .cardImageContainer {
   transition: transform 0.35s var(--sylk-ease);
 }
 
-/* Indicators sit inside the zooming image: a full-size layer scaled back by the same factor keeps them tight in the corner */
+/* Indicators zoom with the image: close to the corner, but far enough to stay in view when zoomed */
 body .cardScalable .cardIndicators {
-  inset: 0;
-  padding: 0.35em;
-  justify-content: flex-end;
-  align-items: flex-start;
-  pointer-events: none;
-  transition: transform 0.35s var(--sylk-ease);
+  top: 0.45em;
+  inset-inline-end: 0.45em;
 }
 
 /* Press: the card dips in, then springs back with a slight overshoot (not when a card button is pressed) */
@@ -2340,11 +2336,7 @@ body .cardBox.visualCardBox::after {
 /* Hover and focus (not the detail poster): the image zooms, the rim brightens, light sweeps across */
 @media (hover: hover) and (pointer: fine) {
   body .card:not(.detailImageContainer .card):hover .cardScalable .cardImageContainer {
-    transform: scale(1.04);
-  }
-
-  body .card:not(.detailImageContainer .card):hover .cardScalable .cardIndicators {
-    transform: scale(calc(1 / 1.04));
+    transform: scale(1.03);
   }
 
   body .card:not(.detailImageContainer .card):hover .cardBox:not(.visualCardBox) .cardScalable::after,
