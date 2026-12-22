@@ -1372,17 +1372,57 @@ body .itemDetailPage .selectSubtitlesContainer .selectLabel::before {
   content: "subtitles" / "";
 }
 
-/* Tags and external links as chips; "Tags:" and the commas are text nodes */
-body .itemDetailPage :is(.itemTags, .itemExternalLinks) {
+/* Tags: a quiet dotted list after a label; "Tags:" and the commas are text nodes */
+body .itemDetailPage .itemTags {
+  max-width: 40rem;
+  font-size: 0 !important; /* overrides an inline font-size: 92% */
+  line-height: 1.7;
+}
+
+body .itemDetailPage .itemTags::before {
+  content: "Tags";
+  content: "Tags" / "";
+  margin-right: 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--jf-palette-text-secondary);
+}
+
+body .itemDetailPage .itemTags > a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--jf-palette-text-secondary);
+  text-decoration: none;
+  transition: color 0.2s var(--sylk-ease);
+}
+
+body .itemDetailPage .itemTags > a:not(:last-child)::after {
+  content: "\B7";
+  content: "\B7" / "";
+  display: inline-block;
+  margin: 0 0.55em;
+  color: var(--jf-palette-text-disabled);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body .itemDetailPage .itemTags > a:hover {
+    color: var(--jf-palette-text-primary);
+  }
+}
+
+/* External links as chips */
+body .itemDetailPage .itemExternalLinks {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  margin-top: 1em;
+  padding-top: 0.6rem;
   font-size: 0 !important; /* overrides an inline font-size: 92% */
 }
 
-body .itemDetailPage :is(.itemTags, .itemExternalLinks) > a {
+body .itemDetailPage .itemExternalLinks > a {
   margin: 0;
   padding: 0.35rem 0.8rem;
   border-radius: 99px;
@@ -1396,17 +1436,13 @@ body .itemDetailPage :is(.itemTags, .itemExternalLinks) > a {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  body .itemDetailPage :is(.itemTags, .itemExternalLinks) > a:hover {
+  body .itemDetailPage .itemExternalLinks > a:hover {
     background: var(--sylk-pearl);
     color: #111113;
   }
 }
 
 /* IMDb, TMDB and TheTVDB as wordmarks; the link text stays for screen readers */
-body .itemDetailPage .itemTags:not(.hide) + .itemExternalLinks {
-  padding-top: 0.4rem;
-}
-
 body .itemDetailPage .itemExternalLinks > a:is([href*="imdb.com"], [href*="themoviedb.org"], [href*="thetvdb.com"]) {
   padding: 0 0.3rem;
   background: none;
