@@ -1,0 +1,32 @@
+name: Feature or design change
+description: Suggest something new, or a change to how Sylk looks.
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of change?
+      options:
+        - New styling for a page or element
+        - Change to existing styling
+        - New customization option
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What should change, and where? Screenshots, mockups or examples from other themes help a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: What problem does it solve, or what does it make better?
+  - type: input
+    id: sylk
+    attributes:
+      label: Sylk version
+      placeholder: Sylk-v0.1.0.css
