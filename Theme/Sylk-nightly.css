@@ -303,6 +303,11 @@ body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child {
   z-index: 0;
 }
 
+/* Room around the pills (the page offset follows the app bar height) */
+body .MuiAppBar-root > .MuiToolbar-root:first-child:has(> .MuiStack-root:first-child > :nth-child(2)) {
+  min-height: 60px;
+}
+
 body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > * {
   margin: 0;
   padding: 10px 18px;
