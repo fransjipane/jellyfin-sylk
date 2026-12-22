@@ -292,14 +292,99 @@ body .actionsheet-not-fullscreen .actionSheetMenuItem {
 /* 4. Controls                                                         */
 /* ------------------------------------------------------------------ */
 
-/* App bar nav links */
+/* App bar nav: the links form one glass pill; the active page gets a liquid pill */
 body .MuiAppBar-root .MuiButton-text {
   padding: 6px 14px;
   border-radius: 12px;
 }
 
-body .MuiAppBar-root .MuiStack-root > a:not(:first-child) {
-  margin-left: 8px;
+body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :not(:first-child) {
+  border-radius: 99px;
+  margin: 0;
+  padding: 8px 16px;
+}
+
+body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :nth-child(2) {
+  margin-left: 12px;
+}
+
+body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :not(:first-child)::before,
+body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :not(:first-child)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :not(:first-child)::before {
+  inset: 0;
+  background: var(--sylk-glass);
+  -webkit-backdrop-filter: var(--sylk-blur);
+  backdrop-filter: var(--sylk-blur);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+}
+
+body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :nth-child(2)::before {
+  border-radius: 99px 0 0 99px;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+}
+
+body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :last-child:not(:first-child)::before {
+  border-radius: 0 99px 99px 0;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :not(:first-child)::after {
+  inset: 3px;
+  border-radius: 99px;
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity 0.2s var(--sylk-ease),
+    transform 0.2s var(--sylk-ease),
+    background-color 0.2s var(--sylk-ease);
+}
+
+body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :not(:first-child):hover {
+  background: none;
+}
+
+body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :not(:first-child):hover::after {
+  opacity: 1;
+  transform: scale(1);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > .MuiButton-textPrimary:not(:first-child)::after {
+  opacity: 1;
+  transform: scale(1);
+  background: rgba(255, 255, 255, 0.13);
+  box-shadow:
+    inset 2px 2px 2px -2px rgba(255, 255, 255, 0.35),
+    inset -2px -2px 2px -2px rgba(255, 255, 255, 0.7),
+    0 4px 14px rgba(0, 0, 0, 0.25);
+  animation: sylk-nav-select 0.5s var(--sylk-ease);
+}
+
+@keyframes sylk-nav-select {
+  0% {
+    transform: scale(0.9);
+  }
+
+  35% {
+    transform: scale(1.06);
+    filter: brightness(1.4);
+  }
+
+  65% {
+    transform: scale(0.97);
+  }
 }
 
 body .MuiAppBar-root .MuiButton-text,
