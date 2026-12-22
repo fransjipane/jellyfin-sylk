@@ -6,6 +6,8 @@ All notable changes to Sylk are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-22
+
 ### Added
 
 - Soft loading animations: posters come in one by one, detail pages build up

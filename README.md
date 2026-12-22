@@ -105,7 +105,7 @@ Every version is its own file in [`Theme/`](Theme/). Switch by changing the file
 | File               | What it is                                                     |
 | ------------------ | -------------------------------------------------------------- |
 | `Sylk-latest.css`  | The newest release. Updates automatically.                     |
-| `Sylk-vX.Y.Z.css`  | A fixed release, for example `Sylk-v1.0.0.css`. Never changes. |
+| `Sylk-vX.Y.Z.css`  | A fixed release, for example `Sylk-v1.1.0.css`. Never changes. |
 | `Sylk-nightly.css` | Work in progress. Follows `main` and can break.                |
 
 Changes are listed under [Releases](https://github.com/fransjipane/jellyfin-sylk/releases) and in [CHANGELOG.md](CHANGELOG.md).
