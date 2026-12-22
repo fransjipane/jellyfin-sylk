@@ -292,7 +292,7 @@ body .actionsheet-not-fullscreen .actionSheetMenuItem {
 /* 4. Controls                                                         */
 /* ------------------------------------------------------------------ */
 
-/* App bar nav: the links sit on one glass pill; the active page gets a liquid pill */
+/* App bar nav: server name and links sit on glass pills; the active page gets a liquid pill */
 body .MuiAppBar-root .MuiButton-text {
   padding: 6px 14px;
   border-radius: 12px;
@@ -303,10 +303,14 @@ body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child {
   z-index: 0;
 }
 
-body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :not(:first-child) {
+body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > * {
   margin: 0;
   padding: 10px 18px;
   border-radius: 99px;
+}
+
+body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :first-child {
+  padding-inline: 14px;
 }
 
 body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :nth-child(2) {
@@ -319,6 +323,7 @@ body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :last-child
 }
 
 /* One surface behind all links, so the blur has no seams */
+body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :first-child,
 body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child:has(> :nth-child(2))::before {
   background: var(--sylk-glass);
   -webkit-backdrop-filter: var(--sylk-blur);
@@ -378,6 +383,10 @@ body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :not(:first
   opacity: 1;
   transform: scale(1);
   background: rgba(255, 255, 255, 0.07);
+}
+
+body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :first-child:hover {
+  background: rgba(60, 60, 66, 0.6);
 }
 
 body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > .MuiButton-textPrimary:not(:first-child)::after {
