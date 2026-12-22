@@ -2258,15 +2258,17 @@ body .defaultCardBackground .cardImageIcon {
 
 body .cardBox:not(.visualCardBox) .cardScalable {
   border-radius: var(--jf-card-borderRadius);
-  transition:
-    transform 0.35s var(--sylk-ease),
-    box-shadow 0.35s var(--sylk-ease);
+  transition: transform 0.35s var(--sylk-ease);
 }
 
 @media (hover: hover) and (pointer: fine) {
   body .card:hover .cardBox:not(.visualCardBox) .cardScalable {
     transform: translateY(-3px);
-    box-shadow: 0 8px 14px -6px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Rows clip anything that rises above them */
+  body .emby-scroller .card:hover .cardBox .cardScalable {
+    transform: none;
   }
 }
 
@@ -2286,6 +2288,35 @@ body .cardBox.visualCardBox::after {
     inset 2px 2px 2px -2px rgba(255, 255, 255, 0.35),
     inset -2px -2px 2px -2px rgba(255, 255, 255, 0.7),
     inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  background: linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, 0.06) 46%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0.06) 54%, transparent 60%) 100% 0 / 300% 100% no-repeat;
+  transition: box-shadow 0.35s var(--sylk-ease);
+}
+
+/* Hover and focus: brighter rim and one slow sweep of light; the delay skips cards the pointer only crosses */
+@media (hover: hover) and (pointer: fine) {
+  body .card:hover .cardBox:not(.visualCardBox) .cardScalable::after,
+  body .card:hover .cardBox.visualCardBox::after {
+    background-position: 0 0;
+    box-shadow:
+      inset 2px 2px 3px -2px rgba(255, 255, 255, 0.6),
+      inset -2px -2px 3px -2px rgba(255, 255, 255, 0.9),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+    transition:
+      box-shadow 0.35s var(--sylk-ease),
+      background-position 1.6s cubic-bezier(0.45, 0, 0.25, 1) 0.15s;
+  }
+}
+
+body .card:has(:focus-visible) .cardBox:not(.visualCardBox) .cardScalable::after,
+body .card:has(:focus-visible) .cardBox.visualCardBox::after {
+  background-position: 0 0;
+  box-shadow:
+    inset 2px 2px 3px -2px rgba(255, 255, 255, 0.6),
+    inset -2px -2px 3px -2px rgba(255, 255, 255, 0.9),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  transition:
+    box-shadow 0.35s var(--sylk-ease),
+    background-position 1.6s cubic-bezier(0.45, 0, 0.25, 1);
 }
 
 body .cardText {
