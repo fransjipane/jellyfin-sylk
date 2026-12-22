@@ -2294,10 +2294,14 @@ body .cardScalable .cardImageContainer {
   transition: transform 0.35s var(--sylk-ease);
 }
 
-/* Indicators sit inside the zooming image: enough inset that the zoom never pushes them past the edge */
+/* Indicators sit inside the zooming image: a full-size layer scaled back by the same factor keeps them tight in the corner */
 body .cardScalable .cardIndicators {
-  top: 0.6em;
-  inset-inline-end: 0.6em;
+  inset: 0;
+  padding: 0.35em;
+  justify-content: flex-end;
+  align-items: flex-start;
+  pointer-events: none;
+  transition: transform 0.35s var(--sylk-ease);
 }
 
 /* Press: the card dips in, then springs back with a slight overshoot (not when a card button is pressed) */
@@ -2337,6 +2341,10 @@ body .cardBox.visualCardBox::after {
 @media (hover: hover) and (pointer: fine) {
   body .card:not(.detailImageContainer .card):hover .cardScalable .cardImageContainer {
     transform: scale(1.04);
+  }
+
+  body .card:not(.detailImageContainer .card):hover .cardScalable .cardIndicators {
+    transform: scale(calc(1 / 1.04));
   }
 
   body .card:not(.detailImageContainer .card):hover .cardBox:not(.visualCardBox) .cardScalable::after,
