@@ -394,6 +394,19 @@ body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :first-chil
   background: rgba(60, 60, 66, 0.6);
 }
 
+/* Press: dips in, springs back */
+body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :first-child {
+  transition:
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.2s var(--sylk-ease);
+}
+
+body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :first-child:active {
+  transform: scale(0.94);
+  transition-duration: 0.1s;
+  transition-timing-function: ease-out;
+}
+
 body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > .MuiButton-textPrimary:not(:first-child)::after {
   opacity: 1;
   transform: scale(1);
