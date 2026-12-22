@@ -2268,6 +2268,17 @@ body .cardScalable .cardImageContainer {
   transition: transform 0.35s var(--sylk-ease);
 }
 
+/* Press: the card dips in, then springs back with a slight overshoot (not when a card button is pressed) */
+body .card:not(.detailImageContainer .card) .cardScalable {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+body .card:not(.detailImageContainer .card):active:not(:has(button:active)) .cardScalable {
+  transform: scale(0.97);
+  transition-duration: 0.1s;
+  transition-timing-function: ease-out;
+}
+
 /* Liquid glass edge, as on the active nav pill; drawn over the image */
 body .cardBox.visualCardBox {
   position: relative;
