@@ -514,12 +514,14 @@ body .itemDetailPage .mainDetailButtons .detailButton-content {
   margin: 0;
 }
 
-/* Row scroll arrows */
-body .emby-scrollbuttons-button {
+/* Row scroll arrows, also the media bar's */
+body .emby-scrollbuttons-button,
+body #slides-container .arrow {
   width: 34px;
   height: 34px;
   padding: 0;
   margin-left: 6px;
+  border: 0;
   border-radius: 99px;
   background-color: rgba(255, 255, 255, 0.1);
   -webkit-backdrop-filter: blur(12px) saturate(160%);
@@ -530,11 +532,17 @@ body .emby-scrollbuttons-button {
     background-color 0.2s var(--sylk-ease),
     color 0.2s var(--sylk-ease),
     opacity 0.2s var(--sylk-ease),
+    visibility 0.2s var(--sylk-ease),
     transform 0.15s var(--sylk-ease);
 }
 
-body .emby-scrollbuttons-button .material-icons {
+body .emby-scrollbuttons-button .material-icons,
+body #slides-container .arrow i {
   font-size: 22px;
+}
+
+body #slides-container .left-arrow {
+  right: calc(var(--slideshow-gutter) + 40px);
 }
 
 body .emby-scrollbuttons-button:disabled {
@@ -542,7 +550,8 @@ body .emby-scrollbuttons-button:disabled {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  body .emby-scrollbuttons-button:hover:not(:disabled) {
+  body .emby-scrollbuttons-button:hover:not(:disabled),
+  body #slides-container .arrow:hover {
     background-color: var(--sylk-pearl);
     color: #111113;
   }
@@ -575,7 +584,8 @@ body .button-container .play-button:active,
 body .button-container .detail-button:active,
 body .button-container .favorite-button:active,
 body .cardOverlayButton:active,
-body .emby-scrollbuttons-button:active:not(:disabled) {
+body .emby-scrollbuttons-button:active:not(:disabled),
+body #slides-container.layout-marquee .arrow:active {
   transform: scale(0.92) !important; /* beats the hover scale */
   transition-duration: 0.08s;
 }
