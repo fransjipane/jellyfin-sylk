@@ -299,45 +299,45 @@ body .MuiAppBar-root .MuiButton-text {
   border-radius: 12px;
 }
 
-body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child {
+body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root {
   position: relative;
   z-index: 0;
 }
 
 /* Room around the pills (the page offset follows the app bar height) */
-body .MuiAppBar-root > .MuiToolbar-root:first-child:has(> .MuiStack-root:first-child > :nth-child(2)) {
+body .MuiAppBar-root > .MuiToolbar-root:first-child:has(> .MuiStack-root > :nth-child(2)) {
   min-height: 60px;
 }
 
-body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > * {
+body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root > * {
   margin: 0;
   padding: 10px 18px;
   border-radius: 99px;
 }
 
-body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :first-child {
+body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root > :first-child {
   padding-inline: 14px;
 }
 
-body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :nth-child(2) {
+body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root > :nth-child(2) {
   margin-left: 12px;
   anchor-name: --sylk-nav-start;
 }
 
-body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :last-child:not(:first-child) {
+body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root > :last-child:not(:first-child) {
   anchor-name: --sylk-nav-end;
 }
 
 /* One surface behind all links, so the blur has no seams */
-body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :first-child::before,
-body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child:has(> :nth-child(2))::before {
+body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root > :first-child::before,
+body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root:has(> :nth-child(2))::before {
   background: var(--sylk-glass);
   -webkit-backdrop-filter: var(--sylk-blur);
   backdrop-filter: var(--sylk-blur);
   box-shadow: var(--sylk-edge);
 }
 
-body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child:has(> :nth-child(2))::before {
+body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root:has(> :nth-child(2))::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -349,7 +349,7 @@ body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child:has(> :nth-ch
   pointer-events: none;
 }
 
-body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :first-child::before {
+body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root > :first-child::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -360,30 +360,30 @@ body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :first-chil
 }
 
 /* The server name is one pill on its own: it lights up itself instead of showing a pill inside */
-body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :first-child::after {
+body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root > :first-child::after {
   display: none;
 }
 
-body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :first-child:hover::before {
+body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root > :first-child:hover::before {
   background-color: rgba(70, 70, 76, 0.62);
 }
 
 @supports not (anchor-name: --a) {
-  body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :not(:first-child) {
+  body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root > :not(:first-child) {
     border-radius: 0;
     background: var(--sylk-glass-strong);
   }
 
-  body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :nth-child(2) {
+  body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root > :nth-child(2) {
     border-radius: 99px 0 0 99px;
   }
 
-  body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :last-child:not(:first-child) {
+  body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root > :last-child:not(:first-child) {
     border-radius: 0 99px 99px 0;
   }
 }
 
-body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > *::after {
+body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root > *::after {
   content: "";
   position: absolute;
   inset: 3px;
@@ -398,17 +398,17 @@ body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > *::after {
     background-color 0.2s var(--sylk-ease);
 }
 
-body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :hover {
+body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root > :hover {
   background-color: transparent;
 }
 
-body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :hover::after {
+body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root > :hover::after {
   opacity: 1;
   transform: scale(1);
   background: rgba(255, 255, 255, 0.07);
 }
 
-body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > .MuiButton-textPrimary:not(:first-child)::after {
+body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root > .MuiButton-textPrimary:not(:first-child)::after {
   opacity: 1;
   transform: scale(1);
   background: rgba(255, 255, 255, 0.13);
@@ -420,21 +420,34 @@ body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > .MuiButton-
 }
 
 /* Server name press: dips to 0.9, then springs 1.06 -> 0.97 -> 1 like a selected tab (linear() spring; a transition, so it always finishes) */
-body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :first-child {
+body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root > :first-child {
   transition:
     transform 0.5s linear(0, 1.6 35%, 0.7 65%, 1),
     filter 0.5s var(--sylk-ease);
 }
 
-body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > :first-child:active {
+body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root > :first-child:active {
   transform: scale(0.9);
   filter: brightness(1.3);
   transition-duration: 0.12s;
   transition-timing-function: ease-out;
 }
 
+/* Back button (desktop apps only) */
+body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiIconButton-root:has(+ .MuiStack-root) {
+  margin-right: 12px;
+  background: var(--sylk-glass);
+  -webkit-backdrop-filter: var(--sylk-blur);
+  backdrop-filter: var(--sylk-blur);
+  box-shadow: var(--sylk-edge);
+}
+
+body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiIconButton-root:has(+ .MuiStack-root):hover {
+  background-color: rgba(70, 70, 76, 0.62);
+}
+
 /* No MUI ripple in the nav: it reads as a second button on top of the pill */
-body .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child .MuiTouchRipple-root {
+body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root .MuiTouchRipple-root {
   display: none;
 }
 
