@@ -662,6 +662,42 @@ body .alphaPicker-fixed-right ~ .verticalSection {
   overflow-x: clip;
 }
 
+/* Library subheader: view picker, count and control groups as glass pills */
+body .MuiAppBar-root > .MuiToolbar-root:nth-child(2) > .MuiButton-root {
+  border-radius: 99px;
+}
+
+body .MuiAppBar-root > .MuiToolbar-root:nth-child(2) > .MuiButton-root .MuiTypography-root {
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+body .MuiAppBar-root > .MuiToolbar-root:nth-child(2) .MuiChip-root {
+  height: 30px;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px var(--sylk-glass-border);
+  font-weight: 600;
+}
+
+body .MuiAppBar-root > .MuiToolbar-root:nth-child(2) .MuiButtonGroup-text {
+  padding: 2px;
+  gap: 2px;
+  background: var(--sylk-glass);
+  -webkit-backdrop-filter: var(--sylk-blur);
+  backdrop-filter: var(--sylk-blur);
+  box-shadow:
+    inset 0 0 0 1px var(--sylk-glass-border),
+    var(--sylk-glass-highlight);
+}
+
+body .MuiAppBar-root > .MuiToolbar-root:nth-child(2) .MuiButtonGroup-text > .MuiButton-root {
+  min-width: 40px;
+  min-height: 31px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 99px;
+}
+
 /* List page toolbar (genre, tag, studio) */
 body .itemsViewSettingsContainer .button-flat {
   border-radius: 99px;
