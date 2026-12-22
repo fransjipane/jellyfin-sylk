@@ -2765,9 +2765,20 @@ body .chapterCard .innerCardFooter .cardText:last-child:not(:first-child) {
 }
 
 /* Count and played indicators */
-body .countIndicator,
 body .playedIndicator {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+body .countIndicator {
+  background: var(--sylk-glass);
+  -webkit-backdrop-filter: var(--sylk-blur);
+  backdrop-filter: var(--sylk-blur);
+  box-shadow:
+    inset 2px 2px 2px -2px rgba(255, 255, 255, 0.35),
+    inset -2px -2px 2px -2px rgba(255, 255, 255, 0.7),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  color: var(--sylk-pearl);
+  font-weight: 600;
 }
 
 /* ------------------------------------------------------------------ */
