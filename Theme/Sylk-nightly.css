@@ -1334,8 +1334,8 @@ body .itemDetailPage .selectSubtitlesContainer .selectLabel::before {
   content: "subtitles" / "";
 }
 
-/* External links */
-body .itemDetailPage .itemExternalLinks {
+/* Tags and external links as chips; "Tags:" and the commas are text nodes */
+body .itemDetailPage :is(.itemTags, .itemExternalLinks) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1344,7 +1344,7 @@ body .itemDetailPage .itemExternalLinks {
   font-size: 0 !important; /* overrides an inline font-size: 92% */
 }
 
-body .itemDetailPage .itemExternalLinks > a {
+body .itemDetailPage :is(.itemTags, .itemExternalLinks) > a {
   margin: 0;
   padding: 0.35rem 0.8rem;
   border-radius: 99px;
@@ -1358,7 +1358,7 @@ body .itemDetailPage .itemExternalLinks > a {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  body .itemDetailPage .itemExternalLinks > a:hover {
+  body .itemDetailPage :is(.itemTags, .itemExternalLinks) > a:hover {
     background: var(--sylk-pearl);
     color: #111113;
   }
