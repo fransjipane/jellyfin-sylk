@@ -252,7 +252,8 @@ body .MuiPopover-paper .MuiAccordion-root::before {
 }
 
 body .MuiPopover-paper .MuiAccordionSummary-root {
-  margin-inline: 0.375rem;
+  margin-left: 0.375rem;
+  margin-right: 0.375rem;
   border-radius: var(--sylk-radius-s);
 }
 
@@ -316,7 +317,8 @@ body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root > * {
 }
 
 body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root > :first-child {
-  padding-inline: 14px;
+  padding-left: 14px;
+  padding-right: 14px;
 }
 
 body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root > :nth-child(2) {
@@ -370,8 +372,14 @@ body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root > :first-chil
 
 @supports not (anchor-name: --a) {
   body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root > :not(:first-child) {
+    z-index: 0;
     border-radius: 0;
     background: var(--sylk-glass-strong);
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.14), inset 0 -1px rgba(255, 255, 255, 0.24);
+  }
+
+  body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root > :not(:first-child):hover {
+    background-color: var(--sylk-glass-strong);
   }
 
   body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root > :nth-child(2) {
@@ -700,7 +708,7 @@ body .button-container .play-button:active {
 }
 
 /* Played and favourite states */
-body .mainDetailButtons .btnPlaystate:has(.playstatebutton-icon-played) {
+body .mainDetailButtons .btnPlaystate.playstatebutton-played {
   background-color: var(--sylk-pearl);
   color: #111113;
 }
@@ -897,7 +905,8 @@ body .emby-checkbox:focus-visible + span + .checkboxOutline {
 }
 
 /* Radios */
-body .mdl-radio.show-focus .mdl-radio__button:focus + .mdl-radio__circles svg :is(.mdl-radio__outer-circle, .mdl-radio__inner-circle) {
+body .mdl-radio.show-focus .mdl-radio__button:focus + .mdl-radio__circles svg .mdl-radio__outer-circle,
+body .mdl-radio.show-focus .mdl-radio__button:focus + .mdl-radio__circles svg .mdl-radio__inner-circle {
   color: var(--jf-palette-primary-main);
 }
 
@@ -1376,7 +1385,7 @@ body .itemDetailPage .detailSection > .trackSelections {
 }
 
 /* No track card: details take the full row */
-body .itemDetailPage .detailSection:not(:has(> .trackSelections:not(.hide))) > .itemDetailsGroup {
+body .itemDetailPage .detailSection > .trackSelections.hide ~ .itemDetailsGroup {
   flex-basis: 100%;
 }
 
@@ -1486,7 +1495,8 @@ body .itemDetailPage .detailsGroupItem {
 }
 
 /* Info cards share one type scale: small caps labels, medium values */
-body .itemDetailPage :is(.detailsGroupItem .label, .trackSelections .selectLabel) {
+body .itemDetailPage .detailsGroupItem .label,
+body .itemDetailPage .trackSelections .selectLabel {
   flex-basis: 7.5rem;
   margin-right: 0.6rem;
   font-size: 0.72rem;
@@ -1497,7 +1507,8 @@ body .itemDetailPage :is(.detailsGroupItem .label, .trackSelections .selectLabel
   color: var(--jf-palette-text-secondary);
 }
 
-body .itemDetailPage :is(.detailsGroupItem .label + *, .trackSelections .detailTrackSelect) {
+body .itemDetailPage .detailsGroupItem .label + *,
+body .itemDetailPage .trackSelections .detailTrackSelect {
   font-size: 0.95rem;
   font-weight: 500;
   color: var(--jf-palette-text-primary);
@@ -1637,7 +1648,9 @@ body .itemDetailPage .itemExternalLinks > a {
 }
 
 /* IMDb, TMDB and TheTVDB as wordmarks; the link text stays for screen readers */
-body .itemDetailPage .itemExternalLinks > a:is([href*="imdb.com"], [href*="themoviedb.org"], [href*="thetvdb.com"]) {
+body .itemDetailPage .itemExternalLinks > a[href*="imdb.com"],
+body .itemDetailPage .itemExternalLinks > a[href*="themoviedb.org"],
+body .itemDetailPage .itemExternalLinks > a[href*="thetvdb.com"] {
   padding: 0 0.3rem;
   background: none;
   box-shadow: none;
@@ -1645,7 +1658,9 @@ body .itemDetailPage .itemExternalLinks > a:is([href*="imdb.com"], [href*="themo
   transition: opacity 0.2s var(--sylk-ease);
 }
 
-body .itemDetailPage .itemExternalLinks > a:is([href*="imdb.com"], [href*="themoviedb.org"], [href*="thetvdb.com"])::after {
+body .itemDetailPage .itemExternalLinks > a[href*="imdb.com"]::after,
+body .itemDetailPage .itemExternalLinks > a[href*="themoviedb.org"]::after,
+body .itemDetailPage .itemExternalLinks > a[href*="thetvdb.com"]::after {
   display: inline-block;
   font-size: 0.95rem;
   font-weight: 800;
@@ -1680,7 +1695,9 @@ body .itemDetailPage .itemExternalLinks > a[href*="thetvdb.com"]::after {
 }
 
 @media (hover: hover) and (pointer: fine), (hover: hover) and (pointer: none) {
-  body .itemDetailPage .itemExternalLinks > a:is([href*="imdb.com"], [href*="themoviedb.org"], [href*="thetvdb.com"]):hover {
+  body .itemDetailPage .itemExternalLinks > a[href*="imdb.com"]:hover,
+  body .itemDetailPage .itemExternalLinks > a[href*="themoviedb.org"]:hover,
+  body .itemDetailPage .itemExternalLinks > a[href*="thetvdb.com"]:hover {
     background: none;
     opacity: 0.75;
   }
@@ -2035,7 +2052,8 @@ body .manualLoginForm:not(.hide),
 body .manualLoginForm:not(.hide) ~ .readOnlyContent {
   box-sizing: border-box;
   max-width: 32rem;
-  margin-inline: auto;
+  margin-left: auto;
+  margin-right: auto;
   border: 1px solid var(--sylk-glass-border);
   background-color: var(--sylk-glass);
   -webkit-backdrop-filter: var(--sylk-blur);
@@ -2060,7 +2078,8 @@ body .manualLoginForm:not(.hide) ~ .readOnlyContent {
 
 /* Quick Connect */
 body #quickConnectPreferencesPage form {
-  margin-inline: auto;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* Logo screensaver: Jellyfin puts it under the app bar (1000 < 1100) */
@@ -2070,7 +2089,10 @@ body .logoScreenSaver {
 }
 
 /* Loading spinner */
-body :is(.mdl-spinner__layer-1, .mdl-spinner__layer-2, .mdl-spinner__layer-3, .mdl-spinner__layer-4) {
+body .mdl-spinner__layer-1,
+body .mdl-spinner__layer-2,
+body .mdl-spinner__layer-3,
+body .mdl-spinner__layer-4 {
   border-color: var(--sylk-pearl);
 }
 
@@ -2088,9 +2110,11 @@ body .guide-date-tab-button:focus {
   color: var(--jf-palette-primary-contrastText);
 }
 
-body :is(.guideProgramIndicator, .guide-programTextIcon) {
+body .guideProgramIndicator,
+body .guide-programTextIcon {
   border-radius: 999px;
-  padding-inline: 0.5em;
+  padding-left: 0.5em;
+  padding-right: 0.5em;
 }
 
 body .mediaInfoTimerIcon {
@@ -2140,7 +2164,8 @@ body .skinHeader-withBackground.osdHeader {
 
 body .videoOsdBottom {
   background: linear-gradient(0deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 100%);
-  padding-inline: 1.5em;
+  padding-left: 1.5em;
+  padding-right: 1.5em;
   padding-bottom: 1.25em;
 }
 
@@ -2415,7 +2440,8 @@ body .nowPlayingBarCurrentTime {
 
 /* Lyrics (synced lines are buttons and do not inherit the font) */
 body .lyricsContainer {
-  padding-inline: 0.75rem;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
 }
 
 body .lyricsLine {
@@ -2431,7 +2457,7 @@ body .lyricsLine {
     transform 0.35s var(--sylk-ease);
 }
 
-body .lyricsLine.dynamicLyric:not(.pastLyric, .futureLyric) {
+body .lyricsLine.dynamicLyric:not(.pastLyric):not(.futureLyric) {
   transform: scale(1.04);
 }
 
@@ -2469,7 +2495,8 @@ body .nowPlayingArtist {
   color: var(--jf-palette-text-secondary);
 }
 
-body .nowPlayingPage :is(.positionTime, .runtime) {
+body .nowPlayingPage .positionTime,
+body .nowPlayingPage .runtime {
   font-variant-numeric: tabular-nums;
 }
 
@@ -2678,7 +2705,8 @@ body .cardText-secondary {
 
 /* Card captions */
 body .cardBox > .cardText {
-  padding-inline: 2px;
+  padding-left: 2px;
+  padding-right: 2px;
   text-align: left !important; /* .cardTextCentered sets center !important */
 }
 
@@ -2857,7 +2885,7 @@ body .itemDetailPage .listItem-largeImage .listItemButton .material-icons {
   }
 }
 
-body .itemDetailPage .listItem-largeImage .listItemButton:has(.playstatebutton-icon-played) {
+body .itemDetailPage .listItem-largeImage .listItemButton.playstatebutton-played {
   background-color: var(--sylk-pearl);
   color: #111113;
 }
@@ -3039,8 +3067,12 @@ body .cardOverlayButton-br .cardOverlayButton svg {
 }
 
 /* Played and favourite (the modern list paints both MUI "error" red) */
-body .cardOverlayButton-br .cardOverlayButton:has(> svg[data-testid="CheckIcon"].MuiSvgIcon-colorError),
-body .cardOverlayButton-br .cardOverlayButton:has(.playstatebutton-icon-played) {
+body .cardOverlayButton-br .cardOverlayButton:has(> svg[data-testid="CheckIcon"].MuiSvgIcon-colorError) {
+  background-color: var(--sylk-pearl);
+  color: #111113;
+}
+
+body .cardOverlayButton-br .cardOverlayButton.playstatebutton-played {
   background-color: var(--sylk-pearl);
   color: #111113;
 }
@@ -3185,5 +3217,274 @@ body .countIndicator {
 
   body .card:not(.detailImageContainer .card):hover .cardScalable .cardImageContainer {
     transform: none;
+  }
+}
+
+/* Chromium 83 (Jellyfin Media Player): no :is(), :has(), inset, aspect-ratio or gap in flex rows */
+@supports not selector(:is(a)) {
+  body .MuiAppBar-root::before,
+  body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root > :first-child::before,
+  body .itemDetailPage .itemBackdrop,
+  body .itemDetailPage .itemBackdrop.lazy-image-fadein-fast::after,
+  body .itemDetailPage .listItem-largeImage::after,
+  body .sliderBubble::after,
+  body .cardBox:not(.visualCardBox) .cardScalable::after,
+  body .cardBox.visualCardBox::after {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+  }
+
+  body .cardFooterLogo {
+    top: 0.6em;
+    right: auto;
+    bottom: 0.6em;
+    left: 0.4em;
+  }
+
+  body .cardScalable .cardIndicators {
+    right: 0.45em;
+  }
+
+  body .searchFields .searchfields-icon {
+    margin-top: -11px;
+  }
+
+  /* App bar */
+  body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root {
+    align-items: center;
+    min-height: 60px;
+  }
+
+  body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root > *::after {
+    top: 3px;
+    right: 3px;
+    bottom: 3px;
+    left: 3px;
+  }
+
+  body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiIconButton-root,
+  body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root > :first-child::before {
+    background: var(--sylk-glass);
+    backdrop-filter: var(--sylk-blur);
+    box-shadow: var(--sylk-edge);
+  }
+
+  body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiIconButton-root {
+    margin-right: 12px;
+  }
+
+  /* Tools as one joined pill; the inner box is the device name while casting */
+  body .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root .MuiIconButton-root,
+  body .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root > .MuiBox-root {
+    border-radius: 0;
+    background: var(--sylk-glass-strong);
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.14), inset 0 -1px rgba(255, 255, 255, 0.24);
+  }
+
+  body .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root > .MuiBox-root {
+    display: flex;
+    align-items: center;
+  }
+
+  body .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root:not(:last-child) > :first-child {
+    border-radius: 99px 0 0 99px;
+  }
+
+  body .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root:last-child .MuiIconButton-root {
+    height: 46px;
+    border-radius: 0 99px 99px 0;
+  }
+
+  body .MuiAppBar-root .MuiToolbar-root:first-child > .MuiIconButton-root:hover,
+  body .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root .MuiIconButton-root:hover {
+    background-color: rgba(70, 70, 76, 0.62);
+  }
+
+  /* Row arrows: glass on the buttons, so an empty container stays invisible */
+  body .emby-scrollbuttons {
+    background: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  body .emby-scrollbuttons-button {
+    border-radius: 0 99px 99px 0;
+    background-color: var(--sylk-glass-strong);
+  }
+
+  body .emby-scrollbuttons-button:first-child {
+    border-radius: 99px 0 0 99px;
+  }
+
+  /* Detail page */
+  body .itemDetailPage .mainDetailButtons .detailButton + .detailButton {
+    margin-left: 10px !important; /* Jellyfin sets margin: 0 !important */
+  }
+
+  body .itemDetailPage .mainDetailButtons .btnPlay::after {
+    margin-left: 0.2em;
+  }
+
+  body .itemDetailPage .detailSection {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  body .itemDetailPage .detailSection > * {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 1100px) {
+    body .itemDetailPage .detailSection > .trackSelections,
+    body .itemDetailPage .detailSection > .trackSelections:not(.hide) ~ .itemDetailsGroup {
+      grid-column: span 3;
+    }
+
+    body .itemDetailPage .detailSection > .nextUpSection {
+      grid-column: span 2;
+    }
+
+    body .itemDetailPage .detailSection > .nextUpSection:not(.hide) ~ .detailVerticalSection {
+      grid-column: span 4;
+    }
+  }
+
+  /* Vertical padding on the filled rows, so a card without rows has no height */
+  body .itemDetailPage .detailSection > .itemDetailsGroup {
+    padding: 0 1.25rem;
+  }
+
+  body .itemDetailPage .itemDetailsGroup > :not(:empty) {
+    padding: 1rem 0 0.75rem;
+  }
+
+  body .itemDetailPage .itemDetailsGroup > :not(:empty) ~ :not(:empty) {
+    margin-top: -1.5rem;
+  }
+
+  body .itemDetailPage .trackSelections .selectLabel::before {
+    margin-right: 0.6rem;
+  }
+
+  body .itemDetailPage .itemExternalLinks > a {
+    margin: 0 6px 6px 0;
+  }
+
+  /* Season and album lists share one container: episodes fill the grid, tracks span it */
+  body .itemDetailPage #childrenContent .vertical-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+
+  body .itemDetailPage #childrenContent .vertical-list > :not(.listItem-largeImage) {
+    grid-column: 1 / -1;
+  }
+
+  body .itemDetailPage .listItem-largeImage {
+    margin: 0 1.25rem 1.25rem 0;
+  }
+
+  body .itemDetailPage .listItem-largeImage .listItemImage {
+    height: 0 !important;
+    padding-top: 56.25%;
+  }
+
+  body .itemDetailPage .listItem-largeImage:hover .listItemImageButton {
+    opacity: 1;
+    transform: none;
+  }
+
+  body .itemDetailPage .listItem-largeImage .listItemButton + .listItemButton,
+  body .cardOverlayButton-br .cardOverlayButton + .cardOverlayButton {
+    margin-left: 6px;
+  }
+
+  /* Track lists */
+  body .playlistSection .playlist.nowPlayingPlaylist {
+    padding: 0.375rem;
+    border: 0;
+    border-radius: var(--sylk-radius-m);
+    background-color: rgba(30, 30, 34, 0.45);
+    box-shadow: var(--sylk-edge);
+  }
+
+  body .vertical-list .listItem:not(.listItem-largeImage),
+  body .nowPlayingPlaylist > .listItem {
+    border-color: rgba(255, 255, 255, 0.06);
+    transition: background-color 0.2s var(--sylk-ease);
+  }
+
+  body .vertical-list .listItem:not(.listItem-largeImage):hover,
+  body .nowPlayingPlaylist > .listItem:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+  }
+
+  body .vertical-list .listItem:not(.listItem-largeImage) .listItemImage {
+    border-radius: var(--sylk-radius-s);
+  }
+
+  body .vertical-list .listItem:not(.listItem-largeImage) .listItemMediaInfo .mediaInfoText {
+    padding: 0;
+    border: 0;
+  }
+
+  body .vertical-list .listItem:not(.listItem-largeImage) .listItemButton:not(.MuiIconButton-colorError) {
+    color: var(--jf-palette-text-secondary);
+  }
+
+  /* No :focus-visible: a ring on every focus, like Jellyfin's own focus fill */
+  body .raised:focus,
+  body .fab:focus,
+  body a[data-role="button"]:focus,
+  body .emby-checkbox:focus + span + .checkboxOutline {
+    box-shadow: 0 0 0 2px var(--sylk-blue);
+  }
+
+  /* Cards */
+  body .card:hover .cardOverlayContainer > .cardOverlayFab-primary {
+    transform: none;
+  }
+
+  body .card .cardOverlayContainer > .cardOverlayFab-primary:hover {
+    transform: scale(1.08);
+  }
+
+  body .cardOverlayButton-br svg[data-testid="CheckIcon"].MuiSvgIcon-colorError {
+    border-radius: 50%;
+    background: var(--sylk-pearl);
+    box-shadow: 0 0 0 7px var(--sylk-pearl);
+  }
+  body .card:active .cardScalable {
+    transform: scale(0.97);
+  }
+
+  body .card .cardScalable {
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  body .card:hover .cardScalable .cardImageContainer {
+    transform: scale(1.03);
+  }
+
+  body .card:hover .cardBox:not(.visualCardBox) .cardScalable::after,
+  body .card:hover .cardBox.visualCardBox::after {
+    background-position: 0 0;
+  }
+
+  body .detailImageContainer .card .cardScalable,
+  body .detailImageContainer .card:hover .cardScalable .cardImageContainer {
+    transform: none;
+  }
+
+  body .detailImageContainer .card:hover .cardBox:not(.visualCardBox) .cardScalable::after {
+    background-position: 100% 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body .card:hover .cardScalable .cardImageContainer {
+      transform: none;
+    }
   }
 }
