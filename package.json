@@ -1,0 +1,31 @@
+{
+  "name": "jellyfin-sylk",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "lint": "stylelint Theme/Sylk-nightly.css",
+    "format": "prettier --write Theme/Sylk-nightly.css",
+    "format:check": "prettier --check Theme/Sylk-nightly.css"
+  },
+  "prettier": {},
+  "stylelint": {
+    "extends": "stylelint-config-recommended",
+    "rules": {
+      "font-family-no-missing-generic-family-keyword": [
+        true,
+        {
+          "ignoreFontFamilies": [
+            "Material Icons"
+          ]
+        }
+      ],
+      "no-descending-specificity": null,
+      "no-duplicate-selectors": null
+    }
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3",
+    "stylelint": "^17.16.0",
+    "stylelint-config-recommended": "^18.0.0"
+  }
+}

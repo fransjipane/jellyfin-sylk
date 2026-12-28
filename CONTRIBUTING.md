@@ -26,7 +26,7 @@ are made at release time and are never edited by hand.
 1. Serve the repo locally, with CORS and without caching:
 
    ```sh
-   npx http-server . -p 5500 --cors -c-1
+   pnpm dlx http-server . -p 5500 --cors -c-1
    ```
 
 2. In Jellyfin, open **Settings → Display → Custom CSS code** and add:
@@ -66,6 +66,7 @@ pages, player, cards, fallbacks, TV layout). Put a new rule in the section it be
 
 ### Before you open a pull request
 
+- Lint and format your change. The scripts for both are in `package.json`.
 - Check your change on a desktop width and on a phone width (your browser's
   device mode is fine). For the TV layout, set **Settings → Display → Display
   mode** to **TV**.
