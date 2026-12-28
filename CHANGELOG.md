@@ -6,6 +6,8 @@ All notable changes to Sylk are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-28
+
 ### Fixed
 
 - The row arrows on detail pages (cast, scenes, more like this) sit in the
