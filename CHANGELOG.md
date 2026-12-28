@@ -6,6 +6,11 @@ All notable changes to Sylk are listed here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- The row arrows on detail pages (cast, scenes, more like this) sit in the
+  middle of their pill again, also when you hover them.
+
 ## [1.1.0] - 2026-12-22
 
 ### Added
