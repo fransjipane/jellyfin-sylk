@@ -1249,7 +1249,8 @@ body .itemDetailPage .itemBackdrop {
   pointer-events: none;
 }
 
-body .itemDetailPage .itemBackdrop.lazy-image-fadein-fast::after {
+/* Jellyfin adds -fast to the class unless "Faster animations" is off */
+body .itemDetailPage .itemBackdrop[class*="lazy-image-fadein"]::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -3821,7 +3822,7 @@ body .countIndicator {
     > .MuiStack-root
     > :first-child::before,
   body .itemDetailPage .itemBackdrop,
-  body .itemDetailPage .itemBackdrop.lazy-image-fadein-fast::after,
+  body .itemDetailPage .itemBackdrop[class*="lazy-image-fadein"]::after,
   body .itemDetailPage .listItem-largeImage::after,
   body .sliderBubble::after,
   body .cardBox:not(.visualCardBox) .cardScalable::after,

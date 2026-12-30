@@ -15,6 +15,8 @@ All notable changes to Sylk are listed here. The format follows
 
 - The subtitle and audio dropdowns on detail pages now also open on Android
   phones with a narrow screen.
+- Backdrops on detail pages on phones are also dimmed when "Faster animations"
+  is off, so the text stays readable.
 - Dropdown lists in Firefox have one even dark background instead of loose
   blocks.
 
