@@ -1109,6 +1109,17 @@ body .emby-select-withcolor > option {
   color-scheme: dark;
 }
 
+/* Firefox gives its popup the color of the open select */
+@supports (-moz-appearance: none) {
+  body .emby-select-withcolor:open {
+    background-color: var(--sylk-surface);
+  }
+
+  body .emby-select-withcolor > option:checked {
+    background: rgba(255, 255, 255, 0.14);
+  }
+}
+
 /* Customisable select popover (Chromium; other browsers and phones keep the native list) */
 @supports (appearance: base-select) {
   @scope (:root:not(.layout-mobile)) {
