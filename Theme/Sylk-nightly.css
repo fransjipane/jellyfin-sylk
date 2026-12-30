@@ -2494,6 +2494,17 @@ body .videoOsdBottom .paper-icon-button-light {
   border-radius: 99px;
 }
 
+.layout-desktop
+  body
+  .videoOsdBottom
+  :is(.btnPause, .btnRewind, .btnFastForward):focus-visible {
+  outline-color: transparent !important;
+  background-color: rgba(
+    var(--jf-palette-primary-mainChannel) /
+      var(--jf-palette-action-selectedOpacity)
+  );
+}
+
 /* Seek preview (trickplay or chapter frame) and plain time bubbles */
 body .sliderBubble {
   overflow: hidden;

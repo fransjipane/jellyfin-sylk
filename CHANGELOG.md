@@ -6,6 +6,11 @@ All notable changes to Sylk are listed here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- The pause, rewind and fast forward buttons in the video player no longer get
+  a blue ring when you pause or skip with the keyboard.
+
 ## [1.1.1] - 2026-12-28
 
 ### Fixed
