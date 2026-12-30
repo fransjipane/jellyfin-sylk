@@ -6,6 +6,8 @@ All notable changes to Sylk are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-30
+
 ### Fixed
 
 - The pause, rewind and fast forward buttons in the video player no longer get
