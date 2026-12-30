@@ -1109,52 +1109,54 @@ body .emby-select-withcolor > option {
   color-scheme: dark;
 }
 
-/* Customisable select popover (Chromium; other browsers keep the native list) */
+/* Customisable select popover (Chromium; other browsers and phones keep the native list) */
 @supports (appearance: base-select) {
-  body .emby-select-withcolor,
-  body .emby-select-withcolor::picker(select) {
-    appearance: base-select;
-  }
+  @scope (:root:not(.layout-mobile)) {
+    body .emby-select-withcolor,
+    body .emby-select-withcolor::picker(select) {
+      appearance: base-select;
+    }
 
-  /* Jellyfin draws its own arrow (.selectArrowContainer) */
-  body .emby-select-withcolor::picker-icon {
-    display: none;
-  }
+    /* Jellyfin draws its own arrow (.selectArrowContainer) */
+    body .emby-select-withcolor::picker-icon {
+      display: none;
+    }
 
-  body .emby-select-withcolor::picker(select) {
-    margin-block: 6px;
-    padding: 0;
-    max-height: min(26rem, 60vh);
-    border: 0;
-    border-radius: var(--sylk-radius-m);
-    background-color: var(--sylk-glass-strong);
-    -webkit-backdrop-filter: var(--sylk-blur);
-    backdrop-filter: var(--sylk-blur);
-    box-shadow: var(--sylk-edge), var(--sylk-shadow);
-    color: var(--jf-palette-text-primary);
-  }
+    body .emby-select-withcolor::picker(select) {
+      margin-block: 6px;
+      padding: 0;
+      max-height: min(26rem, 60vh);
+      border: 0;
+      border-radius: var(--sylk-radius-m);
+      background-color: var(--sylk-glass-strong);
+      -webkit-backdrop-filter: var(--sylk-blur);
+      backdrop-filter: var(--sylk-blur);
+      box-shadow: var(--sylk-edge), var(--sylk-shadow);
+      color: var(--jf-palette-text-primary);
+    }
 
-  body .emby-select-withcolor > option {
-    gap: 0.6em;
-    padding: 0.6em 1em;
-    background: transparent;
-    color: var(--jf-palette-text-primary);
-    transition: background-color 0.15s var(--sylk-ease);
-  }
+    body .emby-select-withcolor > option {
+      gap: 0.6em;
+      padding: 0.6em 1em;
+      background: transparent;
+      color: var(--jf-palette-text-primary);
+      transition: background-color 0.15s var(--sylk-ease);
+    }
 
-  body .emby-select-withcolor > option:hover,
-  body .emby-select-withcolor > option:focus-visible {
-    background: rgba(255, 255, 255, 0.08);
-    outline: none;
-  }
+    body .emby-select-withcolor > option:hover,
+    body .emby-select-withcolor > option:focus-visible {
+      background: rgba(255, 255, 255, 0.08);
+      outline: none;
+    }
 
-  body .emby-select-withcolor > option:checked {
-    background: rgba(255, 255, 255, 0.14);
-    font-weight: 600;
-  }
+    body .emby-select-withcolor > option:checked {
+      background: rgba(255, 255, 255, 0.14);
+      font-weight: 600;
+    }
 
-  body .emby-select-withcolor > option::checkmark {
-    color: var(--sylk-pearl);
+    body .emby-select-withcolor > option::checkmark {
+      color: var(--sylk-pearl);
+    }
   }
 }
 

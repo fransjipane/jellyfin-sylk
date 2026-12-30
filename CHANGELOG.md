@@ -6,6 +6,16 @@ All notable changes to Sylk are listed here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Dropdowns on Android phones use the phone's own list, so long subtitle names
+  are readable in full.
+
+### Fixed
+
+- The subtitle and audio dropdowns on detail pages now also open on Android
+  phones with a narrow screen.
+
 ## [1.1.2] - 2026-12-30
 
 ### Fixed
